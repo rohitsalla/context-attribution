@@ -1,6 +1,6 @@
-# Full presentation tables
+# Complete Numerical Results
 
-These tables reproduce the verified main-study aggregate JSON. No pending calibration values are inferred. Main source: b11f39e; repaired CPU review 8951475. The new study remains source b74241d. Numeric precision is rounded for display; use the [aggregate JSON](v4/GENERALIZATION_RESULTS.json) for full precision.
+The following tables preserve the four-reader generalization study and earlier historical controls. Main source: b11f39e; repaired CPU review 8951475. Displayed values are rounded; the [aggregate JSON](v4/GENERALIZATION_RESULTS.json) retains full precision.
 
 ## 1. Primary four-reader paired contrasts
 
@@ -355,37 +355,270 @@ Source and qualifications: [HELDOUT_FOLLOWUP_RESULTS.md](v4/HELDOUT_FOLLOWUP_RES
 | RECOMP repacked minus frozen | +0.0739 [+0.0288, +0.1218] | +0.0284 [+0.0049, +0.0544] |
 | BM25 gain minus RECOMP gain | +0.1110 [+0.0416, +0.1844] | +0.0556 [+0.0105, +0.1075] |
 
-## Pending fresh-cohort results
+## Final fresh-cohort study
 
-| Fresh cohort, two-reader average | Budget | BM25 calibrated Δ MAE [95% CI] | RECOMP calibrated Δ MAE [95% CI] | Frozen vs zero (BM25 / RECOMP) |
+All 32 full shards, both smokes and final review 8976116 completed. Source b74241d805ce. There are 644 unique questions: 164 development and 480 held-out test. Two readers give 1,288 reader–question evaluations, including 960 held-out reader–question evaluations. Four repeated budgets give 5,152 configurations; these are not independent questions.
+
+| Reader | Dataset | Shards | Development | Held-out test | Status |
+| --- | --- | --- | --- | --- | --- |
+| Qwen2.5-7B | MuSiQue | 8/8 | 84 | 240 | Complete |
+| Qwen2.5-7B | 2Wiki | 8/8 | 80 | 240 | Complete |
+| Mistral7B-v0.3 | MuSiQue | 8/8 | 84 | 240 | Complete |
+| Mistral7B-v0.3 | 2Wiki | 8/8 | 80 | 240 | Complete |
+
+### Primary 512-token error and rescaling comparison
+
+| Dataset | Selector | Unscaled frozen | Unscaled recomputed | Reduction | Rescaled frozen | Rescaled recomputed | Reduction |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MuSiQue | BM25 | 0.31367 | 0.42934 | 26.94% | 0.22287 | 0.22404 | 0.52% |
+| MuSiQue | RECOMP | 0.26076 | 0.32320 | 19.32% | 0.21936 | 0.22380 | 1.98% |
+| 2Wiki | BM25 | 0.42276 | 0.51610 | 18.09% | 0.38082 | 0.42045 | 9.43% |
+| 2Wiki | RECOMP | 0.40243 | 0.47215 | 14.77% | 0.37943 | 0.42603 | 10.94% |
+
+Percent reductions are ratios of averaged MAEs, not means of reader percentages. Each policy has its own development-fitted nonnegative scale. The unscaled and rescaled columns here use the same fresh cohort; this comparison is distinct from comparing different studies.
+
+### Primary paired two-reader contrasts
+
+| Dataset | Selector | Frozen − recomputed MAE [95% CI] | Frozen − zero MAE [95% CI] | Cell-level result |
 | --- | --- | --- | --- | --- |
-| MuSiQue | 256 |  |  |  |
-| MuSiQue | 512 |  |  |  |
-| MuSiQue | 1024 |  |  |  |
-| MuSiQue | 2048 |  |  |  |
-| 2Wiki | 256 |  |  |  |
-| 2Wiki | 512 |  |  |  |
-| 2Wiki | 1024 |  |  |  |
-| 2Wiki | 2048 |  |  |  |
+| MuSiQue | BM25 | -0.00117 [-0.00519, 0.00317] | -0.00132 [-0.00543, 0.00310] | Inconclusive |
+| MuSiQue | RECOMP | -0.00444 [-0.00659, -0.00236] | -0.00483 [-0.00707, -0.00260] | Supported |
+| 2Wiki | BM25 | -0.03963 [-0.06523, -0.01332] | -0.05216 [-0.08958, -0.01403] | Supported |
+| 2Wiki | RECOMP | -0.04661 [-0.06804, -0.02630] | -0.05356 [-0.07770, -0.02970] | Supported |
 
-No complete cohort is available in the November 25 snapshot. The primary and secondary criteria remain unevaluated. Do not populate these blanks using the older development budgets or the completed 512-token generalization results.
+Negative differences favor frozen deletion. Intervals average the two fixed readers within each shared test question before stratified bootstrap resampling (5,000 draws, seed 20261124). They condition on development-fitted scales and these fixed readers. They do not estimate uncertainty from new development samples or a population of architectures.
 
-### Pending matched-length replacement controls (512 tokens)
+H1 (all four rescaled frozen-versus-recomputed cells favorable): **criterion unmet**. H2 (all four rescaled frozen-versus-zero cells favorable): **criterion unmet**. MuSiQue BM25 is inconclusive in both contrasts. The three favorable individual cells do not rescue either global conjunction. Individual-cell and secondary intervals are unadjusted for multiple comparisons.
 
-| Reader | Fresh dataset | Selector | Actual-minus-donor raw-effect error | 95% CI |
-| --- | --- | --- | --- | --- |
-| Qwen2.5-7B | MuSiQue | BM25 |  |  |
-| Qwen2.5-7B | MuSiQue | RECOMP |  |  |
-| Qwen2.5-7B | 2Wiki | BM25 |  |  |
-| Qwen2.5-7B | 2Wiki | RECOMP |  |  |
-| Mistral7B-v0.3 | MuSiQue | BM25 |  |  |
-| Mistral7B-v0.3 | MuSiQue | RECOMP |  |  |
-| Mistral7B-v0.3 | 2Wiki | BM25 |  |  |
-| Mistral7B-v0.3 | 2Wiki | RECOMP |  |  |
+### Per-reader primary-budget reductions
 
-The control holds branch length and compact positions fixed while changing newly admitted content. Donor text is not guaranteed irrelevant. Neither these controls nor raw-deletion fidelity establish unique causal source credit.
+| Reader | Dataset | BM25 rescaled reduction | RECOMP rescaled reduction |
+| --- | --- | --- | --- |
+| Qwen2.5-7B | MuSiQue | -0.29% | 2.02% |
+| Qwen2.5-7B | 2Wiki | 11.82% | 9.36% |
+| Mistral7B-v0.3 | MuSiQue | 2.11% | 1.92% |
+| Mistral7B-v0.3 | 2Wiki | 6.52% | 12.97% |
+
+These percentages are descriptive; pooled two-reader significance is not evidence that every individual-reader interval excludes zero.
+
+### All budgets: paired two-reader contrasts
+
+| Dataset | Budget | BM25 frozen − recomputed [95% CI] | RECOMP frozen − recomputed [95% CI] | BM25 frozen − zero [95% CI] | RECOMP frozen − zero [95% CI] |
+| --- | --- | --- | --- | --- | --- |
+| MuSiQue | 256 | 0.00658 [-0.00375, 0.01667] | 0.01136 [0.00083, 0.02296] | 0.00657 [-0.00382, 0.01670] | 0.01280 [0.00187, 0.02464] |
+| MuSiQue | 512 | -0.00117 [-0.00519, 0.00317] | -0.00444 [-0.00659, -0.00236] | -0.00132 [-0.00543, 0.00310] | -0.00483 [-0.00707, -0.00260] |
+| MuSiQue | 1024 | -0.00262 [-0.00488, -0.00017] | 0.00109 [-0.01050, 0.01336] | -0.00315 [-0.00566, -0.00046] | 0.00154 [-0.01331, 0.01722] |
+| MuSiQue | 2048 | -0.01138 [-0.02270, 0.00092] | -0.02324 [-0.03740, -0.01068] | -0.01207 [-0.02699, 0.00542] | -0.00100 [-0.02548, 0.02583] |
+| 2Wiki | 256 | 0.00903 [-0.01675, 0.03733] | -0.01344 [-0.02263, -0.00454] | 0.01361 [-0.01432, 0.04412] | -0.01586 [-0.02573, -0.00632] |
+| 2Wiki | 512 | -0.03963 [-0.06523, -0.01332] | -0.04661 [-0.06804, -0.02630] | -0.05216 [-0.08958, -0.01403] | -0.05356 [-0.07770, -0.02970] |
+| 2Wiki | 1024 | -0.03676 [-0.06911, -0.01127] | -0.02634 [-0.04565, -0.01031] | -0.16201 [-0.20638, -0.11678] | -0.16121 [-0.20187, -0.12130] |
+| 2Wiki | 2048 | -0.00321 [-0.00888, 0.00146] | -0.00491 [-0.01229, 0.00138] | -0.19776 [-0.24237, -0.15450] | -0.19444 [-0.23954, -0.14967] |
+
+The 512-token comparisons are primary. Budgets 256, 1024 and 2048 are secondary, exploratory and unadjusted. Negative values favor frozen deletion. MuSiQue RECOMP favors recomputation at 256 tokens; both selectors are inconclusive against recomputation on 2Wiki at 2048 tokens. Larger budgets do not imply a monotonic protocol advantage.
+
+### Development-fitted nonnegative coefficients
+
+| Reader | Dataset | Budget | BM25 frozen | BM25 fixed refill | BM25 recomputed | RECOMP frozen | RECOMP repacked |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen2.5-7B | MuSiQue | 256 | 0.48138 | 0.05631 | 0.00343 | 0.56358 | 0.00447 |
+| Qwen2.5-7B | MuSiQue | 512 | 0.15394 | 0.01191 | 0.00281 | 0.11325 | 0.01204 |
+| Qwen2.5-7B | MuSiQue | 1024 | 0.03605 | 0.01123 | 0.00948 | 0.63813 | 0.15181 |
+| Qwen2.5-7B | MuSiQue | 2048 | 0.47572 | 0.18610 | 0.20966 | 0.87041 | 0.86909 |
+| Qwen2.5-7B | 2Wiki | 256 | 0.71457 | 0.31486 | 0.07118 | 0.19466 | 0.01493 |
+| Qwen2.5-7B | 2Wiki | 512 | 0.77664 | 0.52088 | 0.35873 | 0.39516 | 0.10050 |
+| Qwen2.5-7B | 2Wiki | 1024 | 0.96104 | 0.96488 | 0.97196 | 0.87003 | 0.73789 |
+| Qwen2.5-7B | 2Wiki | 2048 | 0.96488 | 0.96488 | 0.96488 | 0.96488 | 0.96488 |
+| Mistral7B-v0.3 | MuSiQue | 256 | 0.20658 | 0.01515 | 0.00370 | 0.18163 | 0.13763 |
+| Mistral7B-v0.3 | MuSiQue | 512 | 0.18415 | 0.05679 | 0.00840 | 0.07049 | 0.00107 |
+| Mistral7B-v0.3 | MuSiQue | 1024 | 0.14941 | 0.01622 | 0.01579 | 0.25693 | 0.00543 |
+| Mistral7B-v0.3 | MuSiQue | 2048 | 0.49305 | 0.59217 | 0.46004 | 0.72087 | 0.68911 |
+| Mistral7B-v0.3 | 2Wiki | 256 | 0.44179 | 0.17159 | 0.06948 | 0.30673 | 0.05554 |
+| Mistral7B-v0.3 | 2Wiki | 512 | 0.58364 | 0.33288 | 0.20748 | 0.71316 | 0.67560 |
+| Mistral7B-v0.3 | 2Wiki | 1024 | 0.94330 | 0.90633 | 0.90633 | 0.94699 | 0.90633 |
+| Mistral7B-v0.3 | 2Wiki | 2048 | 0.97193 | 0.97027 | 0.97027 | 0.97316 | 0.97193 |
+
+### Unscaled question-average singleton MAE
+
+| Reader | Dataset | Budget | BM25 frozen | BM25 fixed refill | BM25 recomputed | RECOMP frozen | RECOMP repacked |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen2.5-7B | MuSiQue | 256 | 0.39696 | 0.46576 | 0.57525 | 0.38047 | 0.43100 |
+| Qwen2.5-7B | MuSiQue | 512 | 0.42102 | 0.48879 | 0.55313 | 0.35117 | 0.44565 |
+| Qwen2.5-7B | MuSiQue | 1024 | 0.39281 | 0.50751 | 0.52920 | 0.35550 | 0.40245 |
+| Qwen2.5-7B | MuSiQue | 2048 | 0.33469 | 0.36801 | 0.37204 | 0.32458 | 0.35421 |
+| Qwen2.5-7B | 2Wiki | 256 | 0.56675 | 0.62981 | 0.77845 | 0.52807 | 0.60212 |
+| Qwen2.5-7B | 2Wiki | 512 | 0.43658 | 0.50221 | 0.51981 | 0.45041 | 0.52572 |
+| Qwen2.5-7B | 2Wiki | 1024 | 0.30285 | 0.32280 | 0.33075 | 0.31101 | 0.33015 |
+| Qwen2.5-7B | 2Wiki | 2048 | 0.28544 | 0.28906 | 0.28911 | 0.28847 | 0.29594 |
+| Mistral7B-v0.3 | MuSiQue | 256 | 0.20679 | 0.24614 | 0.31347 | 0.19479 | 0.22267 |
+| Mistral7B-v0.3 | MuSiQue | 512 | 0.20632 | 0.24976 | 0.30555 | 0.17036 | 0.20076 |
+| Mistral7B-v0.3 | MuSiQue | 1024 | 0.20260 | 0.24117 | 0.25685 | 0.17509 | 0.20634 |
+| Mistral7B-v0.3 | MuSiQue | 2048 | 0.16567 | 0.20192 | 0.20439 | 0.16351 | 0.19245 |
+| Mistral7B-v0.3 | 2Wiki | 256 | 0.48397 | 0.52207 | 0.60798 | 0.40495 | 0.43394 |
+| Mistral7B-v0.3 | 2Wiki | 512 | 0.40893 | 0.47480 | 0.51239 | 0.35445 | 0.41858 |
+| Mistral7B-v0.3 | 2Wiki | 1024 | 0.25073 | 0.29521 | 0.30215 | 0.24067 | 0.27146 |
+| Mistral7B-v0.3 | 2Wiki | 2048 | 0.19072 | 0.19454 | 0.19351 | 0.19373 | 0.19666 |
+
+### Rescaled question-average singleton MAE
+
+| Reader | Dataset | Budget | BM25 frozen | BM25 fixed refill | BM25 recomputed | RECOMP frozen | RECOMP repacked |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen2.5-7B | MuSiQue | 256 | 0.30897 | 0.29792 | 0.29632 | 0.32306 | 0.29597 |
+| Qwen2.5-7B | MuSiQue | 512 | 0.29698 | 0.29577 | 0.29611 | 0.28962 | 0.29558 |
+| Qwen2.5-7B | MuSiQue | 1024 | 0.29324 | 0.29551 | 0.29568 | 0.30688 | 0.29750 |
+| Qwen2.5-7B | MuSiQue | 2048 | 0.28607 | 0.28885 | 0.28965 | 0.30279 | 0.32744 |
+| Qwen2.5-7B | 2Wiki | 256 | 0.50360 | 0.50059 | 0.49675 | 0.47091 | 0.48960 |
+| Qwen2.5-7B | 2Wiki | 512 | 0.40701 | 0.45553 | 0.46154 | 0.43390 | 0.47868 |
+| Qwen2.5-7B | 2Wiki | 1024 | 0.29805 | 0.31887 | 0.32701 | 0.30780 | 0.33647 |
+| Qwen2.5-7B | 2Wiki | 2048 | 0.28230 | 0.28585 | 0.28590 | 0.28527 | 0.29256 |
+| Mistral7B-v0.3 | MuSiQue | 256 | 0.15254 | 0.15208 | 0.15203 | 0.15092 | 0.15529 |
+| Mistral7B-v0.3 | MuSiQue | 512 | 0.14876 | 0.15191 | 0.15197 | 0.14910 | 0.15202 |
+| Mistral7B-v0.3 | MuSiQue | 1024 | 0.14884 | 0.15150 | 0.15164 | 0.14459 | 0.15179 |
+| Mistral7B-v0.3 | MuSiQue | 2048 | 0.13816 | 0.16299 | 0.15735 | 0.14359 | 0.16540 |
+| Mistral7B-v0.3 | 2Wiki | 256 | 0.38960 | 0.38085 | 0.37839 | 0.36335 | 0.37154 |
+| Mistral7B-v0.3 | 2Wiki | 512 | 0.35463 | 0.37758 | 0.37936 | 0.32496 | 0.37338 |
+| Mistral7B-v0.3 | 2Wiki | 1024 | 0.24390 | 0.28231 | 0.28846 | 0.23575 | 0.25976 |
+| Mistral7B-v0.3 | 2Wiki | 2048 | 0.18815 | 0.19196 | 0.19097 | 0.19182 | 0.19435 |
+
+### Rescaled pooled normalized MAE
+
+| Reader | Dataset | Budget | BM25 frozen | BM25 fixed refill | BM25 recomputed | RECOMP frozen | RECOMP repacked |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen2.5-7B | MuSiQue | 256 | 1.04276 | 1.00544 | 1.00007 | 1.09031 | 0.99887 |
+| Qwen2.5-7B | MuSiQue | 512 | 1.00228 | 0.99819 | 0.99934 | 0.97745 | 0.99755 |
+| Qwen2.5-7B | MuSiQue | 1024 | 0.98966 | 0.99731 | 0.99790 | 1.03568 | 1.00402 |
+| Qwen2.5-7B | MuSiQue | 2048 | 0.96547 | 0.97485 | 0.97755 | 1.02188 | 1.10509 |
+| Qwen2.5-7B | 2Wiki | 256 | 1.02533 | 1.01920 | 1.01139 | 0.95876 | 0.99682 |
+| Qwen2.5-7B | 2Wiki | 512 | 0.82866 | 0.92746 | 0.93970 | 0.88341 | 0.97460 |
+| Qwen2.5-7B | 2Wiki | 1024 | 0.60682 | 0.64923 | 0.66579 | 0.62668 | 0.68506 |
+| Qwen2.5-7B | 2Wiki | 2048 | 0.57476 | 0.58200 | 0.58210 | 0.58082 | 0.59565 |
+| Mistral7B-v0.3 | MuSiQue | 256 | 1.00306 | 1.00005 | 0.99972 | 0.99241 | 1.02116 |
+| Mistral7B-v0.3 | MuSiQue | 512 | 0.97819 | 0.99891 | 0.99932 | 0.98047 | 0.99963 |
+| Mistral7B-v0.3 | MuSiQue | 1024 | 0.97873 | 0.99621 | 0.99715 | 0.95080 | 0.99814 |
+| Mistral7B-v0.3 | MuSiQue | 2048 | 0.90853 | 1.07175 | 1.03470 | 0.94419 | 1.08764 |
+| Mistral7B-v0.3 | 2Wiki | 256 | 1.03945 | 1.01612 | 1.00954 | 0.96942 | 0.99129 |
+| Mistral7B-v0.3 | 2Wiki | 512 | 0.94617 | 1.00740 | 1.01215 | 0.86700 | 0.99620 |
+| Mistral7B-v0.3 | 2Wiki | 1024 | 0.65072 | 0.75322 | 0.76961 | 0.62900 | 0.69305 |
+| Mistral7B-v0.3 | 2Wiki | 2048 | 0.50200 | 0.51217 | 0.50951 | 0.51178 | 0.51853 |
+
+Zero prediction has pooled NMAE 1. Pooled weighting and primary question-average MAE differ when source counts vary.
+
+### Rescaled top-source tie credit (%)
+
+| Reader | Dataset | Budget | BM25 frozen | BM25 fixed refill | BM25 recomputed | RECOMP frozen | RECOMP repacked |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen2.5-7B | MuSiQue | 256 | 22.92 | 20.83 | 21.75 | 25.83 | 23.33 |
+| Qwen2.5-7B | MuSiQue | 512 | 30.42 | 27.92 | 28.96 | 32.50 | 30.83 |
+| Qwen2.5-7B | MuSiQue | 1024 | 40.00 | 35.42 | 33.33 | 41.67 | 41.25 |
+| Qwen2.5-7B | MuSiQue | 2048 | 49.58 | 50.00 | 49.58 | 48.33 | 50.42 |
+| Qwen2.5-7B | 2Wiki | 256 | 44.17 | 41.25 | 39.38 | 45.00 | 41.25 |
+| Qwen2.5-7B | 2Wiki | 512 | 56.67 | 55.00 | 54.58 | 53.75 | 50.00 |
+| Qwen2.5-7B | 2Wiki | 1024 | 65.83 | 64.17 | 63.33 | 66.25 | 65.83 |
+| Qwen2.5-7B | 2Wiki | 2048 | 66.25 | 64.17 | 64.58 | 65.83 | 65.42 |
+| Mistral7B-v0.3 | MuSiQue | 256 | 36.67 | 32.50 | 31.98 | 40.00 | 36.67 |
+| Mistral7B-v0.3 | MuSiQue | 512 | 45.83 | 40.83 | 40.62 | 46.67 | 42.08 |
+| Mistral7B-v0.3 | MuSiQue | 1024 | 51.25 | 50.83 | 52.08 | 55.83 | 56.25 |
+| Mistral7B-v0.3 | MuSiQue | 2048 | 67.50 | 66.25 | 65.42 | 68.33 | 67.92 |
+| Mistral7B-v0.3 | 2Wiki | 256 | 37.08 | 38.75 | 37.29 | 46.25 | 43.33 |
+| Mistral7B-v0.3 | 2Wiki | 512 | 56.67 | 52.50 | 53.33 | 57.08 | 58.33 |
+| Mistral7B-v0.3 | 2Wiki | 1024 | 75.42 | 75.00 | 74.58 | 77.08 | 75.83 |
+| Mistral7B-v0.3 | 2Wiki | 2048 | 81.67 | 80.83 | 80.83 | 81.25 | 81.25 |
+
+Fractional credit handles ties. Raw top-effect magnitude must exceed 1e-6; the next table gives denominators. A positive scalar does not change source ordering.
+
+### Rank diagnostic denominators
+
+| Reader | Dataset | Budget | BM25 frozen | BM25 fixed refill | BM25 recomputed | RECOMP frozen | RECOMP repacked |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Qwen2.5-7B | MuSiQue | 256 | 240 | 240 | 240 | 240 | 240 |
+| Qwen2.5-7B | MuSiQue | 512 | 240 | 240 | 240 | 240 | 240 |
+| Qwen2.5-7B | MuSiQue | 1024 | 240 | 240 | 240 | 240 | 240 |
+| Qwen2.5-7B | MuSiQue | 2048 | 240 | 240 | 240 | 240 | 240 |
+| Qwen2.5-7B | 2Wiki | 256 | 240 | 240 | 240 | 240 | 240 |
+| Qwen2.5-7B | 2Wiki | 512 | 240 | 240 | 240 | 240 | 240 |
+| Qwen2.5-7B | 2Wiki | 1024 | 240 | 240 | 240 | 240 | 240 |
+| Qwen2.5-7B | 2Wiki | 2048 | 240 | 240 | 240 | 240 | 240 |
+| Mistral7B-v0.3 | MuSiQue | 256 | 240 | 240 | 240 | 240 | 240 |
+| Mistral7B-v0.3 | MuSiQue | 512 | 240 | 240 | 240 | 240 | 240 |
+| Mistral7B-v0.3 | MuSiQue | 1024 | 240 | 240 | 240 | 240 | 240 |
+| Mistral7B-v0.3 | MuSiQue | 2048 | 240 | 240 | 240 | 240 | 240 |
+| Mistral7B-v0.3 | 2Wiki | 256 | 240 | 240 | 240 | 240 | 240 |
+| Mistral7B-v0.3 | 2Wiki | 512 | 240 | 240 | 240 | 240 | 240 |
+| Mistral7B-v0.3 | 2Wiki | 1024 | 240 | 240 | 240 | 240 | 240 |
+| Mistral7B-v0.3 | 2Wiki | 2048 | 240 | 240 | 240 | 240 | 240 |
+
+### Zero-effect baseline: question-average MAE
+
+| Reader | Dataset | Zero MAE |
+| --- | --- | --- |
+| Qwen2.5-7B | MuSiQue | 0.29630 |
+| Qwen2.5-7B | 2Wiki | 0.49116 |
+| Mistral7B-v0.3 | MuSiQue | 0.15207 |
+| Mistral7B-v0.3 | 2Wiki | 0.37481 |
+
+The zero MAE is independent of compression budget because the raw reference is unchanged.
+
+### Omitted evidence and source coverage
+
+| Reader | Dataset | Budget | Selector | Sources omitted (%) | Mean absolute raw effect on omitted sources |
+| --- | --- | --- | --- | --- | --- |
+| Qwen2.5-7B | MuSiQue | 256 | BM25 | 75.19 | 0.21316 |
+| Qwen2.5-7B | MuSiQue | 256 | RECOMP | 80.52 | 0.20170 |
+| Qwen2.5-7B | MuSiQue | 512 | BM25 | 56.73 | 0.19578 |
+| Qwen2.5-7B | MuSiQue | 512 | RECOMP | 68.81 | 0.16816 |
+| Qwen2.5-7B | MuSiQue | 1024 | BM25 | 29.85 | 0.18680 |
+| Qwen2.5-7B | MuSiQue | 1024 | RECOMP | 47.75 | 0.14645 |
+| Qwen2.5-7B | MuSiQue | 2048 | BM25 | 5.21 | 0.24223 |
+| Qwen2.5-7B | MuSiQue | 2048 | RECOMP | 18.56 | 0.13831 |
+| Qwen2.5-7B | 2Wiki | 256 | BM25 | 56.88 | 0.21908 |
+| Qwen2.5-7B | 2Wiki | 256 | RECOMP | 64.12 | 0.20666 |
+| Qwen2.5-7B | 2Wiki | 512 | BM25 | 24.75 | 0.18072 |
+| Qwen2.5-7B | 2Wiki | 512 | RECOMP | 40.21 | 0.14866 |
+| Qwen2.5-7B | 2Wiki | 1024 | BM25 | 3.79 | 0.15586 |
+| Qwen2.5-7B | 2Wiki | 1024 | RECOMP | 12.00 | 0.10872 |
+| Qwen2.5-7B | 2Wiki | 2048 | BM25 | 0.04 | 0.00057 |
+| Qwen2.5-7B | 2Wiki | 2048 | RECOMP | 0.92 | 0.08802 |
+| Mistral7B-v0.3 | MuSiQue | 256 | BM25 | 78.31 | 0.10087 |
+| Mistral7B-v0.3 | MuSiQue | 256 | RECOMP | 83.02 | 0.09562 |
+| Mistral7B-v0.3 | MuSiQue | 512 | BM25 | 61.85 | 0.09342 |
+| Mistral7B-v0.3 | MuSiQue | 512 | RECOMP | 71.52 | 0.08406 |
+| Mistral7B-v0.3 | MuSiQue | 1024 | BM25 | 35.79 | 0.09802 |
+| Mistral7B-v0.3 | MuSiQue | 1024 | RECOMP | 53.31 | 0.07119 |
+| Mistral7B-v0.3 | MuSiQue | 2048 | BM25 | 9.00 | 0.11832 |
+| Mistral7B-v0.3 | MuSiQue | 2048 | RECOMP | 25.67 | 0.04934 |
+| Mistral7B-v0.3 | 2Wiki | 256 | BM25 | 61.83 | 0.23351 |
+| Mistral7B-v0.3 | 2Wiki | 256 | RECOMP | 67.62 | 0.19520 |
+| Mistral7B-v0.3 | 2Wiki | 512 | BM25 | 31.58 | 0.26644 |
+| Mistral7B-v0.3 | 2Wiki | 512 | RECOMP | 46.50 | 0.17598 |
+| Mistral7B-v0.3 | 2Wiki | 1024 | BM25 | 5.75 | 0.17212 |
+| Mistral7B-v0.3 | 2Wiki | 1024 | RECOMP | 16.62 | 0.13662 |
+| Mistral7B-v0.3 | 2Wiki | 2048 | BM25 | 0.04 | 0.20346 |
+| Mistral7B-v0.3 | 2Wiki | 2048 | RECOMP | 1.58 | 0.07870 |
+
+Coverage is shared by policies with the same selector because factual memory is identical. Frozen effects on omitted sources are exactly zero; omitted sources can still have nonzero raw effects. These are descriptive coverage statistics, not causal explained fractions.
+
+### Matched-length donor controls at 512 tokens
+
+| Reader | Dataset | Selector | Questions | With replacement tokens | Actual − donor error [95% CI] |
+| --- | --- | --- | --- | --- | --- |
+| Qwen2.5-7B | MuSiQue | BM25 | 240 | 237 | 0.00629 [-0.13000, 0.14456] |
+| Qwen2.5-7B | MuSiQue | RECOMP | 240 | 237 | -0.01963 [-0.22739, 0.18808] |
+| Qwen2.5-7B | 2Wiki | BM25 | 240 | 230 | -0.00932 [-0.17911, 0.16420] |
+| Qwen2.5-7B | 2Wiki | RECOMP | 240 | 230 | 0.13081 [-0.00698, 0.28380] |
+| Mistral7B-v0.3 | MuSiQue | BM25 | 240 | 238 | 0.05911 [-0.06194, 0.20355] |
+| Mistral7B-v0.3 | MuSiQue | RECOMP | 240 | 240 | 0.01252 [-0.07181, 0.09888] |
+| Mistral7B-v0.3 | 2Wiki | BM25 | 240 | 234 | 0.12593 [-0.00884, 0.27532] |
+| Mistral7B-v0.3 | 2Wiki | RECOMP | 240 | 234 | 0.07733 [-0.05132, 0.21553] |
+
+All eight intervals include zero. Each question contributes one hash-selected eligible deletion per selector. Actual and donor branches share length and compact positions; only newly admitted token content changes. The BM25 actual branch uses fixed-ranking repacking. These controls use unscaled effects, are secondary/unadjusted, and include all test questions, including those admitting no new tokens. Donors are cross-question text, not neutral or guaranteed irrelevant padding. These results do not isolate a pure length effect or establish a replacement-content explanation.
+
+### Prespecified scope and unavailable measurements
+
+The final fresh-study aggregate reports singleton error, rescaling, top-source credit, omitted-source coverage and donor controls. It does not report fresh-study generated-answer F1 or joint-deletion accuracy; those are not inferred from likelihood errors. Earlier-study QA and source-pair tables above retain their original scope. The study is complete; no result cells are intentionally pending.
 
 ## Provenance
 
-Aggregate SHA256: `2f5ea9a3d131aa5600beb45aea27ca4f8166ed605ead158fac91d14e574f408a`.
-New-run status comes from STABILITY_STATUS_20261125.json; no model scores were fit or selected to fill pending tables.
+Main aggregate SHA256: `2f5ea9a3d131aa5600beb45aea27ca4f8166ed605ead158fac91d14e574f408a`.
+
+Final fresh-study aggregate SHA256: `3b40f665afcdae73756c1c3a35531d16d656aa2919d3eb8dde001f277dc7a0e6`.
+
+[Full final aggregate](v5/STABILITY_FINAL_RESULTS.json) · [Frozen protocol](v5/STABILITY_PROTOCOL.md) · [Runtime pins](v5/STABILITY_RUNTIME.json). Display rounding does not alter interval-based decisions.

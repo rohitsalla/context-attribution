@@ -1,0 +1,38 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\path[use as bounding box] (0,0) rectangle (35.6,18.3);
+\node[title] at (0.1,17.9) {Effect rescaling narrows the frozen-deletion advantage};
+\node[subtitle] at (0.1,16.5) {Fresh held-out cohorts; two fixed readers averaged within question; primary budget: 512 tokens.};
+\node[text=ink,font=\Large\bfseries] at (10.5,14.7) {Unscaled effects};
+\begin{axis}[at={(4.8cm,3.7cm)},anchor=south west,scale only axis,width=11.8cm,height=9.7cm,
+xmin=-0.17,xmax=0.02,ymin=-0.5,ymax=3.5,xtick distance=0.02,
+ytick={0,1,2,3},yticklabels={2Wiki / RECOMP,2Wiki / BM25,MuSiQue / RECOMP,MuSiQue / BM25},
+yticklabel style={font=\normalsize},xticklabel style={font=\normalsize},
+scaled x ticks=false,xticklabel={\pgfmathprintnumber[fixed,fixed zerofill,precision=2]{\tick}},
+axis y line=none,axis x line*=bottom,xmajorgrids=true,grid style={draw=gray!15},
+xlabel={Frozen $-$ recomputed MAE},xlabel style={font=\normalsize},clip=false]
+\addplot+[only marks,mark=*,mark size=3pt,color=refblue,mark options={fill=refblue,draw=refblue},error bars/.cd,x dir=both,x explicit,error bar style={line width=1pt},error mark options={rotate=90,mark size=3pt}] table[x=mean,y=y,x error minus=errlo,x error plus=errhi] {fresh_uncal_bm25.dat};
+\addplot+[only marks,mark=*,mark size=3pt,color=reorange,mark options={fill=reorange,draw=reorange},error bars/.cd,x dir=both,x explicit,error bar style={line width=1pt},error mark options={rotate=90,mark size=3pt}] table[x=mean,y=y,x error minus=errlo,x error plus=errhi] {fresh_uncal_recomp.dat};
+\node[anchor=east,text=ink,font=\normalsize] at (axis cs:-0.17200000000000001,3) {MuSiQue / BM25};
+\node[anchor=east,text=ink,font=\normalsize] at (axis cs:-0.17200000000000001,2) {MuSiQue / RECOMP};
+\node[anchor=east,text=ink,font=\normalsize] at (axis cs:-0.17200000000000001,1) {2Wiki / BM25};
+\node[anchor=east,text=ink,font=\normalsize] at (axis cs:-0.17200000000000001,0) {2Wiki / RECOMP};
+\draw[muted,dashed] (axis cs:0,-0.5)--(axis cs:0,3.5);
+\end{axis}
+\node[text=ink,font=\Large\bfseries] at (27.7,14.7) {Development-fitted rescaling};
+\begin{axis}[at={(22cm,3.7cm)},anchor=south west,scale only axis,width=11.8cm,height=9.7cm,
+xmin=-0.1,xmax=0.02,ymin=-0.5,ymax=3.5,xtick distance=0.02,
+ytick={0,1,2,3},yticklabels={2Wiki / RECOMP,2Wiki / BM25,MuSiQue / RECOMP,MuSiQue / BM25},
+yticklabel style={font=\normalsize},xticklabel style={font=\normalsize},
+scaled x ticks=false,xticklabel={\pgfmathprintnumber[fixed,fixed zerofill,precision=2]{\tick}},
+axis y line=none,axis x line*=bottom,xmajorgrids=true,grid style={draw=gray!15},
+xlabel={Frozen $-$ recomputed MAE},xlabel style={font=\normalsize},clip=false]
+\addplot+[only marks,mark=*,mark size=3pt,color=refblue,mark options={fill=refblue,draw=refblue},error bars/.cd,x dir=both,x explicit,error bar style={line width=1pt},error mark options={rotate=90,mark size=3pt}] table[x=mean,y=y,x error minus=errlo,x error plus=errhi] {fresh_cal_bm25.dat};
+\addplot+[only marks,mark=*,mark size=3pt,color=reorange,mark options={fill=reorange,draw=reorange},error bars/.cd,x dir=both,x explicit,error bar style={line width=1pt},error mark options={rotate=90,mark size=3pt}] table[x=mean,y=y,x error minus=errlo,x error plus=errhi] {fresh_cal_recomp.dat};
+\node[anchor=east,text=ink,font=\normalsize] at (axis cs:-0.10200000000000001,3) {MuSiQue / BM25};
+\node[anchor=east,text=ink,font=\normalsize] at (axis cs:-0.10200000000000001,2) {MuSiQue / RECOMP};
+\node[anchor=east,text=ink,font=\normalsize] at (axis cs:-0.10200000000000001,1) {2Wiki / BM25};
+\node[anchor=east,text=ink,font=\normalsize] at (axis cs:-0.10200000000000001,0) {2Wiki / RECOMP};
+\draw[muted,dashed] (axis cs:0,-0.5)--(axis cs:0,3.5);
+\end{axis}
+\node[footer,font=\fontsize{11}{14}\selectfont] at (0.1,1.55) {Negative values favor frozen deletion; horizontal scales differ. Paired 95\% stratified question-bootstrap intervals.\\Intervals condition on development-fitted scales. MuSiQue BM25 crosses zero after rescaling; the all-settings primary criterion is unmet.};
+\end{tikzpicture}

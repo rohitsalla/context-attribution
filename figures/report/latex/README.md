@@ -1,11 +1,9 @@
-# TikZ / PGFPlots figure sources
+# TikZ and PGFPlots sources
 
-Compile `report_figures.tex` with Tectonic, XeLaTeX or pdfLaTeX after installing TikZ/PGFPlots. With Tectonic:
+The master `report_figures.tex` contains five figures: source-removal protocols, development-only effect rescaling, four-reader generalization, the same-cohort unscaled/rescaled comparison, and budget dependence. All experimental cohorts are complete.
 
-```sh
-tectonic report_figures.tex
-```
+Each `.tikz.tex` file contains editable labels and layout. The `.dat` files contain the plotted estimates and asymmetric interval distances at full available floating-point precision. `preamble.tex` defines common colors, fonts and geometry.
 
-On Overleaf, set `report_figures.tex` as the main file. This builds three landscape pages: method flow, planned calibration flow and completed-results chart. Edit text/layout in the `.tikz.tex` files and styles in `preamble.tex`. The two `.dat` files hold the exact chart estimates and interval distances; no random or pending values are plotted.
+From the repository root, `python make_report_figures.py` compiles the sources and exports PNG/SVG only, using temporary compilation products that are removed automatically. Tectonic and PyMuPDF are required. `--regenerate` recreates the original three sources from the Python definitions as well as updating final-study charts.
 
-The completed results come from the public context-attribution project, scientific source b11f39e. The new calibration study remains pending. In the repository, `python make_report_figures.py` compiles edited sources without overwriting them; `--regenerate` recreates sources/data from the Python definitions and aggregate JSON.
+The four-reader chart uses `research/v4/GENERALIZATION_RESULTS.json`; final fresh-cohort charts use `research/v5/STABILITY_FINAL_RESULTS.json`. The final rescaled all-settings criteria were unmet. Figures preserve inconclusive intervals and secondary budget reversals.

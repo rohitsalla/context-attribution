@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\path[use as bounding box] (0,0) rectangle (35.6,18.3);
+\node[title] at (0.1,17.9) {Budget dependence of rescaled attribution fidelity};
+\node[subtitle] at (0.1,16.5) {Two-reader paired means and 95\% intervals. The 512-token budget is primary; other budgets are exploratory.};
+\node[text=ink,font=\Large\bfseries] at (10.399999999999999,14.7) {MuSiQue};
+\begin{axis}[at={(4.6cm,3.7cm)},anchor=south west,scale only axis,width=11.8cm,height=9.7cm,
+xmode=log,log basis x=2,xmin=215,xmax=2440,ymin=-0.075,ymax=0.045,
+xtick={256,512,1024,2048},xticklabels={256,512,1024,2048},
+xticklabel style={font=\normalsize},yticklabel style={font=\normalsize},scaled y ticks=false,
+yticklabel={\pgfmathprintnumber[fixed,fixed zerofill,precision=2]{\tick}},
+xlabel={Memory budget (tokens)},ylabel={Frozen $-$ recomputed MAE},
+xlabel style={font=\normalsize},ylabel style={font=\normalsize},
+ymajorgrids=true,grid style={draw=gray!15},legend style={at={(0.98,0.97)},anchor=north east,font=\normalsize}]
+\addplot+[mark=*,mark size=2.5pt,color=refblue,mark options={fill=refblue,draw=refblue},line width=1pt,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.8pt},error mark options={mark size=3pt}] table[x=budget,y=mean,y error minus=errlo,y error plus=errhi] {budget_musique_bm25.dat};
+\addlegendentry{BM25}
+\addplot+[mark=square*,mark size=2.5pt,color=reorange,mark options={fill=reorange,draw=reorange},line width=1pt,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.8pt},error mark options={mark size=3pt}] table[x=budget,y=mean,y error minus=errlo,y error plus=errhi] {budget_musique_recomp.dat};
+\addlegendentry{RECOMP}
+\draw[muted,dashed] (axis cs:215,0)--(axis cs:2440,0);
+\end{axis}
+\node[text=ink,font=\Large\bfseries] at (27.8,14.7) {2Wiki};
+\begin{axis}[at={(22cm,3.7cm)},anchor=south west,scale only axis,width=11.8cm,height=9.7cm,
+xmode=log,log basis x=2,xmin=215,xmax=2440,ymin=-0.075,ymax=0.045,
+xtick={256,512,1024,2048},xticklabels={256,512,1024,2048},
+xticklabel style={font=\normalsize},yticklabel style={font=\normalsize},scaled y ticks=false,
+yticklabel={\pgfmathprintnumber[fixed,fixed zerofill,precision=2]{\tick}},
+xlabel={Memory budget (tokens)},ylabel={Frozen $-$ recomputed MAE},
+xlabel style={font=\normalsize},ylabel style={font=\normalsize},
+ymajorgrids=true,grid style={draw=gray!15},legend style={at={(0.98,0.97)},anchor=north east,font=\normalsize}]
+\addplot+[mark=*,mark size=2.5pt,color=refblue,mark options={fill=refblue,draw=refblue},line width=1pt,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.8pt},error mark options={mark size=3pt}] table[x=budget,y=mean,y error minus=errlo,y error plus=errhi] {budget_2wiki_bm25.dat};
+\addlegendentry{BM25}
+\addplot+[mark=square*,mark size=2.5pt,color=reorange,mark options={fill=reorange,draw=reorange},line width=1pt,error bars/.cd,y dir=both,y explicit,error bar style={line width=0.8pt},error mark options={mark size=3pt}] table[x=budget,y=mean,y error minus=errlo,y error plus=errhi] {budget_2wiki_recomp.dat};
+\addlegendentry{RECOMP}
+\draw[muted,dashed] (axis cs:215,0)--(axis cs:2440,0);
+\end{axis}
+\node[footer,font=\fontsize{11}{14}\selectfont] at (0.1,1.55) {Negative values favor frozen deletion. Intervals condition on fitted scales and fixed readers; secondary comparisons are unadjusted.\\Larger budgets do not imply a monotonic advantage over recomputation. The zero line denotes equal protocol error.};
+\end{tikzpicture}

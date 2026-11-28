@@ -1,33 +1,37 @@
-# Context attribution under compression — presentation README
+# Source Influence After Context Compression
 
-**Idea:** When auditing a compressed context, deleting a source and rerunning the selector can introduce replacement evidence. We test whether freezing the original selection gives source effects closer to deleting that source from the full context.
+Research summary · Final results · 28 November 2026
 
-For the same raw greedy answer tokens, measure the change in mean answer-token log probability after each source deletion. Compare compressed effects with that raw-context reference using mean absolute error (MAE; lower is better).
+## Abstract
 
-- **Frozen deletion:** remove selected chunks belonging to the deleted source; do not refill.
-- **Fixed-ranking refill:** keep candidate priorities fixed and repack surviving evidence.
-- **Recomputed selection:** refit ranking/repacking after deletion. RECOMP uses independent sentence scores, so its comparison changes packing.
+The project establishes that the source-removal protocol materially changes attribution fidelity under context compression. The broad unscaled improvement replicates across the tested readers and selectors, but development-only effect rescaling substantially narrows it. The final evidence supports a conditional protocol advantage rather than a universally faithful attribution method, a pairing-specific training breakthrough, or a demonstrated answer-quality or efficiency improvement.
 
-## Experiments run
+The completed four-reader study spans HotpotQA, MuSiQue and 2WikiMultihopQA. At 512 tokens, frozen deletion reduces unscaled attribution error by 20.8–26.8% for BM25 and 10.6–13.3% for extractive RECOMP in the four-reader averages. A separate fresh-cohort study evaluates Qwen2.5-7B and Mistral-7B with development-fitted effect rescaling. At its primary 512-token budget, three of four dataset–selector contrasts favor frozen deletion against recomputation and zero prediction. MuSiQue BM25 is inconclusive, so both prespecified all-settings criteria are unmet.
 
-| Phase | Scope | Outcome |
+## Measurement and policies
+
+For a fixed answer generated from the full context, source influence is the change in mean answer-token log probability after source deletion. Attribution MAE compares compressed-context effects with this declared full-context reference; lower is better. Frozen deletion removes only the selected chunks of the deleted source. Fixed-ranking refill repacks surviving candidates under their original ordering. Recomputed BM25 refits ranking and packing; extractive RECOMP repacks independently scored sentences. All compressed deletion policies share their original memory and answer target.
+
+![Source-removal protocols](figures/report/method_flow.png)
+
+## Completed experiments
+
+| Experiment | Scope | Final interpretation |
 | --- | --- | --- |
-| Replay prototype | 120 mixed fictional/facts-page cases; 12 online checks | No established efficiency win over cheap source-ID tracing. |
-| Abstractive/source-local pilot | Small development profiles | No demonstrated win over strong lexical selection. |
-| Paired / anchored training | Three matched-state seeds; 96 development questions | No reliable special advantage over unpaired supervision. |
-| FP32 budget frontier | Qwen/Llama; Hotpot 96 + MuSiQue 32 | Larger budgets helped Hotpot; not reliably MuSiQue. |
-| Position / replacement controls | Two readers × two benchmarks; 24 questions each | Mechanism unresolved; numerical-equivalence gate failed. |
-| Hotpot confirmation + RECOMP follow-up | Same 400 questions; Qwen/Llama | Frozen deletion favored; both refilling and reranking contribute. |
-| Four-reader generalization | 4 readers × 840 questions; two selectors; 512-token budget | Complete: 3,360 reader–question evaluations; planned criterion passed. |
-| Fresh calibration / budget study | 644 new questions; 2 readers × 4 budgets | Running: 5,152 configurations; calibration tables pending. |
+| Replay prototype | 120 mixed cases; 12 online checks | No established efficiency win over cheap source-ID tracing. |
+| Source-local abstractive compression | Early development profiles | No demonstrated advantage over strong lexical selection. |
+| Anchored paired-effect training | Three matched-state seeds; 96 development questions | No reliable pairing-specific advantage over unpaired supervision. Earlier unmatched warm-up comparison was confounded. |
+| FP32 budget frontier | Hotpot 96; MuSiQue 32 per reader | Larger budgets helped Hotpot, not consistently MuSiQue. |
+| Position/replacement diagnostics | Two readers; two benchmarks; 24 questions each | Numerical-equivalence gate failed in 3/1,440 deletions; no accepted pure mechanism claim. |
+| Hotpot selection and RECOMP follow-up | Same 400 questions; two readers | Fixed-ranking refill and additional BM25 refitting both raised unscaled error; their relative dominance was unresolved. |
+| Four-reader generalization | 840 questions; 3,360 reader–question evaluations; 512 tokens | All six primary unscaled reader-average contrasts favored frozen deletion. |
+| Fresh rescaling and budgets | 644 new questions; 1,288 reader–question evaluations; four budgets | Complete: 32/32 shards. Three of four primary rescaled cells favorable; both all-settings criteria unmet. |
 
-## Completed main results
+## Four-reader generalization: unscaled effects
 
-Four readers: Qwen2.5-7B, Llama-3.1-8B, Mistral-7B-v0.3 and Qwen2.5-14B. Benchmarks: Hotpot 400, fresh MuSiQue 240 and fresh 2Wiki 200. Use pinned checkpoints, FP32 weights, math attention and fixed raw-answer targets. Hotpot is a reused replication cohort, not fresh confirmation.
+Readers are Qwen2.5-7B, Llama-3.1-8B, Mistral-7B-v0.3 and Qwen2.5-14B. Hotpot contributes 400 questions, MuSiQue 240 and 2Wiki 200. Hotpot is a reused replication cohort; these questions are not counted as new confirmation for each follow-up.
 
-**Four-reader averages.** Gain is the reduction in mean singleton attribution MAE. CI is the paired *frozen-minus-recomputed* MAE difference; negative favors frozen. Readers are averaged within question before question bootstrapping.
-
-| Dataset | Selector | Frozen MAE | Recomputed MAE | Error reduction | Paired 95% CI |
+| Dataset | Selector | Frozen MAE | Recomputed MAE | Reduction | Paired 95% CI |
 | --- | --- | --- | --- | --- | --- |
 | Hotpot (400) | BM25 | 0.4705 | 0.6346 | 25.9% | [-0.2308, -0.1116] |
 | Hotpot (400) | RECOMP | 0.5018 | 0.5785 | 13.3% | [-0.1074, -0.0499] |
@@ -36,51 +40,47 @@ Four readers: Qwen2.5-7B, Llama-3.1-8B, Mistral-7B-v0.3 and Qwen2.5-14B. Benchma
 | 2Wiki (200) | BM25 | 0.4307 | 0.5440 | 20.8% | [-0.1739, -0.0606] |
 | 2Wiki (200) | RECOMP | 0.4292 | 0.4799 | 10.6% | [-0.0954, -0.0137] |
 
-All six primary intervals favor frozen deletion. Percentages use the ratio of averaged MAEs, not the average of per-reader percentages.
+Intervals concern paired frozen-minus-recomputed question-average MAE. Negative values favor frozen deletion. Percent reductions use ratios of averaged MAEs. All six reader-average intervals favor frozen deletion. However, frozen pooled normalized error remains worse than zero prediction in 6/12 BM25 and 4/12 RECOMP reader–dataset cells; ranking and deletion-answer diagnostics improve inconsistently.
 
-**Per-reader reductions: BM25 / RECOMP.** These individual intervals are exploratory and unadjusted; † means the RECOMP interval includes zero.
+## Final fresh-cohort study: effect rescaling
 
-| Reader | Hotpot | MuSiQue | 2Wiki |
-| --- | --- | --- | --- |
-| Qwen2.5-7B | 24.7% / 11.3% | 26.3% / 9.2% | 13.4% / 8.6%† |
-| Llama3.1-8B | 21.2% / 7.9% | 17.0% / 8.6% | 11.1% / 8.9%† |
-| Mistral7B-v0.3 | 24.4% / 17.2% | 33.7% / 20.0% | 21.2% / 15.1% |
-| Qwen2.5-14B | 29.5% / 14.9% | 28.4% / 16.1% | 27.7% / 10.4%† |
+Both readers and all 32 full shards completed. The 644 fresh questions comprise 164 development and 480 held-out test questions. The study contains 1,288 reader–question evaluations and 5,152 repeated reader–question–budget configurations. Language-model weights remain fixed. A nonnegative effect scale is fitted separately for each reader, dataset, budget and policy using development questions only. This is effect rescaling, not probability calibration.
 
-**Interpretation:** Frozen deletion improves fidelity to the specified raw-context deletion reference. It does not establish uniquely correct causal credit or improved answer accuracy. On pooled error, frozen BM25 is worse than predicting zero effects in 6/12 cells; RECOMP in 4/12. Source ranking and deletion-answer agreement improve inconsistently. These absolute-utility gaps motivate the new study.
+| Dataset | Selector | Unscaled frozen | Unscaled recomputed | Reduction | Rescaled frozen | Rescaled recomputed | Reduction |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| MuSiQue | BM25 | 0.31367 | 0.42934 | 26.94% | 0.22287 | 0.22404 | 0.52% |
+| MuSiQue | RECOMP | 0.26076 | 0.32320 | 19.32% | 0.21936 | 0.22380 | 1.98% |
+| 2Wiki | BM25 | 0.42276 | 0.51610 | 18.09% | 0.38082 | 0.42045 | 9.43% |
+| 2Wiki | RECOMP | 0.40243 | 0.47215 | 14.77% | 0.37943 | 0.42603 | 10.94% |
 
-## Current runs — November 25, 2026, 17:14 EST
+The above before/after rescaling comparison uses the same fresh questions. It does not compare different cohorts.
 
-Both new reader smokes passed. Completed shards passed source/data/runtime, budget and numerical checks (maximum repeated-score discrepancy 0). Planned time-limit requeues have resumed checkpoints successfully; no unresolved execution errors were found. Counts below include **completed shards only**.
-
-| Reader | Fresh dataset | Complete shards | Dev questions | Test questions | Status |
-| --- | --- | --- | --- | --- | --- |
-| Qwen2.5-7B | musique | 5/8 | 54/84 | 150/240 | Sixth shard running; 18 additional saved questions |
-| Qwen2.5-7B | 2wiki | 0/8 | 0/80 | 0/240 | Queued |
-| Mistral7B-v0.3 | musique | 0/8 | 0/84 | 0/240 | Queued |
-| Mistral7B-v0.3 | 2wiki | 0/8 | 0/80 | 0/240 | Queued |
-
-The sixth Qwen MuSiQue shard is running with 18 additional questions saved. No complete fresh cohort is ready yet. The study has 164 development and 480 test questions: 644 unique questions, 1,288 reader–question evaluations and 5,152 reader–question–budget configurations. Repeated readers/budgets are not independent questions.
-
-## Pending calibration / budget results — intentionally empty
-
-Fit a separate nonnegative effect scale per reader/dataset/budget/policy on development questions only, then evaluate untouched test questions. This is **effect rescaling**, not probability calibration. The 512-token contrasts are primary; other budgets are secondary. Blank cells mean unavailable results, never zero or a claimed failure. No partial-cohort fit is reported. Δ means rescaled frozen-minus-recomputed MAE; negative favors frozen.
-
-| Fresh cohort, two-reader average | Budget | BM25 calibrated Δ MAE [95% CI] | RECOMP calibrated Δ MAE [95% CI] | Frozen vs zero (BM25 / RECOMP) |
+| Dataset | Selector | Frozen − recomputed MAE [95% CI] | Frozen − zero MAE [95% CI] | Cell-level result |
 | --- | --- | --- | --- | --- |
-| MuSiQue | 256 |  |  |  |
-| MuSiQue | 512 |  |  |  |
-| MuSiQue | 1024 |  |  |  |
-| MuSiQue | 2048 |  |  |  |
-| 2Wiki | 256 |  |  |  |
-| 2Wiki | 512 |  |  |  |
-| 2Wiki | 1024 |  |  |  |
-| 2Wiki | 2048 |  |  |  |
+| MuSiQue | BM25 | -0.00117 [-0.00519, 0.00317] | -0.00132 [-0.00543, 0.00310] | Inconclusive |
+| MuSiQue | RECOMP | -0.00444 [-0.00659, -0.00236] | -0.00483 [-0.00707, -0.00260] | Supported |
+| 2Wiki | BM25 | -0.03963 [-0.06523, -0.01332] | -0.05216 [-0.08958, -0.01403] | Supported |
+| 2Wiki | RECOMP | -0.04661 [-0.06804, -0.02630] | -0.05356 [-0.07770, -0.02970] | Supported |
 
-## Presentation message and next decision
+The intervals average the two fixed readers within question before stratified bootstrap resampling. They condition on the fitted development scales. The primary rule required all four cells to pass: **H1, rescaling-robust gain, was unmet; H2, absolute usefulness against zero, was unmet.** Individual favorable cells are not a substitute for those predefined conjunctions.
 
-Present a replicated **deletion-protocol effect**. Pairing-specific training, a universal larger-budget solution, and a pure replacement-versus-position mechanism are not established. The next decision is whether the advantage survives development-only rescaling and beats zero prediction in absolute error. Matched-length donor controls are secondary; donors are not neutral padding.
+![Unscaled and rescaled fresh-cohort contrasts](figures/report/rescaling_results.png)
 
-[Full numerical tables, QA, rank metrics and historical controls](research/PRESENTATION_TABLES.md) · [Main aggregate JSON](research/v4/GENERALIZATION_RESULTS.json) · [New frozen protocol](research/v5/STABILITY_PROTOCOL.md) · [New cohort manifest](data/stability/manifest.json) · [Related-work audit](research/v4/LITERATURE_EXPLORATION.md)
+| Reader | Dataset | BM25 rescaled reduction | RECOMP rescaled reduction |
+| --- | --- | --- | --- |
+| Qwen2.5-7B | MuSiQue | -0.29% | 2.02% |
+| Qwen2.5-7B | 2Wiki | 11.82% | 9.36% |
+| Mistral7B-v0.3 | MuSiQue | 2.11% | 1.92% |
+| Mistral7B-v0.3 | 2Wiki | 6.52% | 12.97% |
 
-For a beginner-facing report narrative, diagrams, verified examples and slide order, use [FINAL_REPORT_DESIGN.md](FINAL_REPORT_DESIGN.md).
+Individual-reader percentages are descriptive; two-reader-average significance does not establish significance for every reader separately. Full policy-by-budget MAEs, coefficients, normalized error, rankings, coverage and donor controls appear in the numerical appendix.
+
+## Project-level conclusion
+
+The project establishes that the source-removal protocol materially changes attribution fidelity under context compression. The broad unscaled improvement replicates across the tested readers and selectors, but development-only effect rescaling substantially narrows it. The final evidence supports a conditional protocol advantage rather than a universally faithful attribution method, a pairing-specific training breakthrough, or a demonstrated answer-quality or efficiency improvement.
+
+The strongest residual evidence is 2Wiki at 512 tokens: rescaled MAE falls by 9.43% for BM25 and 10.94% for RECOMP in the two-reader averages. MuSiQue RECOMP retains a smaller 1.98% reduction; MuSiQue BM25 is inconclusive. Larger budgets do not yield a monotonic relative advantage, and all eight matched-length donor intervals include zero. A pure replacement-content or context-length mechanism remains unresolved. Factual answer quality is shared between deletion policies by construction, not improved by changing the audit protocol.
+
+## Materials
+
+[Academic report](FINAL_REPORT_DESIGN.md) · [Complete numerical tables and historical controls](research/PRESENTATION_TABLES.md) · [Final fresh-study JSON](research/v5/STABILITY_FINAL_RESULTS.json) · [Four-reader JSON](research/v4/GENERALIZATION_RESULTS.json) · [Frozen fresh-study protocol](research/v5/STABILITY_PROTOCOL.md) · [LaTeX figure sources](figures/report/latex/report_figures.tex)
