@@ -1,0 +1,26 @@
+{
+  "pages": 8,
+  "includes_references_and_member_roles": true,
+  "style_source": "https://media.neurips.cc/Conferences/NeurIPS2025/Styles.zip",
+  "style_sha256": "67a960f35da6fecb5a0ce0202fa400459f4c8bb6c294f1a3fdd82fbbd39244c2",
+  "source_sha256": "8deceed85538bfb8fce3eca961248e69e3b59585c99cbccad6064581128bd1cd",
+  "members_sha256": "c26bdf23763edbeccb0443d4a9abb67007b8d16f1e2178b1ee22da2d3393ca2c",
+  "words_per_page": [
+    443,
+    486,
+    474,
+    530,
+    502,
+    456,
+    522,
+    427
+  ],
+  "exported_formats": [
+    "LaTeX",
+    "BibTeX",
+    "PNG"
+  ],
+  "pdf_delivered": false,
+  "overfull_boxes": 0,
+  "undefined_references": 0
+}

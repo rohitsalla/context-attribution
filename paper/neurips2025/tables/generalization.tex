@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\small
+\caption{Four-reader averages at 512 tokens, before rescaling. CI is for frozen-minus-recomputed question-average MAE; negative favors frozen deletion.}
+\label{tab:generalization}
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Selector & Frozen & Recomputed & Reduction & 95\% CI \\
+\midrule
+HotpotQA & BM25 & 0.4705 & 0.6346 & 25.9\% & $[-0.2308,-0.1116]$ \\
+HotpotQA & RECOMP & 0.5018 & 0.5785 & 13.3\% & $[-0.1074,-0.0499]$ \\
+MuSiQue & BM25 & 0.2816 & 0.3847 & 26.8\% & $[-0.1450,-0.0694]$ \\
+MuSiQue & RECOMP & 0.2791 & 0.3209 & 13.0\% & $[-0.0565,-0.0282]$ \\
+2Wiki & BM25 & 0.4307 & 0.5440 & 20.8\% & $[-0.1739,-0.0606]$ \\
+2Wiki & RECOMP & 0.4292 & 0.4799 & 10.6\% & $[-0.0954,-0.0137]$ \\
+\bottomrule
+\end{tabular}
+\end{table}

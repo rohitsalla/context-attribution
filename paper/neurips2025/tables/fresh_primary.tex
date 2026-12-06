@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\small
+\caption{Same fresh-cohort two-reader averages at 512 tokens. U: unscaled, C: rescaled; F: frozen, R: recomputed. Reductions use ratios of averaged MAEs.}
+\label{tab:fresh}
+\begin{tabular}{llrrrrrr}
+\toprule
+Dataset & Selector & U-F & U-R & U gain & C-F & C-R & C gain \\
+\midrule
+MuSiQue & BM25 & 0.31367 & 0.42934 & 26.94\% & 0.22287 & 0.22404 & 0.52\% \\
+MuSiQue & RECOMP & 0.26076 & 0.32320 & 19.32\% & 0.21936 & 0.22380 & 1.98\% \\
+2Wiki & BM25 & 0.42276 & 0.51610 & 18.09\% & 0.38082 & 0.42045 & 9.43\% \\
+2Wiki & RECOMP & 0.40243 & 0.47215 & 14.77\% & 0.37943 & 0.42603 & 10.94\% \\
+\bottomrule
+\end{tabular}
+\end{table}

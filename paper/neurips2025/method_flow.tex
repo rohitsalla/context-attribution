@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small,>=Stealth,
+ box/.style={draw,rounded corners=2pt,align=center,minimum height=0.85cm,text width=3.35cm,inner sep=4pt},
+ lab/.style={font=\footnotesize\bfseries,anchor=west}]
+\node[box,draw=bmblue] (raw) at (0,0) {Raw sources $C$};
+\node[box,draw=bmblue] (rawdel) at (4.6,0) {Remove source $i$: $D_iC$};
+\draw[->,bmblue] (raw)--(rawdel);
+\node[anchor=west,align=left,text width=3.2cm] at (6.7,0) {Raw effect\\$\delta_i^{\rm raw}$ (reference)};
+\node[box,draw=black!60] (memory) at (0,-1.35) {Factual selected memory\\$S_b(C)$};
+\node[box,draw=bmblue] (frozen) at (4.6,-1.15) {Remove owned chunks\\$F_i(S_b(C))$};
+\node[box,draw=rcorange] (repacked) at (4.6,-2.35) {Reselect/repack survivors\\$S_b(D_iC)$};
+\draw[->,bmblue] (memory.east)--(frozen.west);
+\draw[->,rcorange] (memory.east)--(2.4,-1.35)|-(repacked.west);
+\node[anchor=west,align=left,text width=3.2cm] at (6.7,-1.15) {Frozen effect $\delta_i^F$};
+\node[anchor=west,align=left,text width=3.2cm] at (6.7,-2.35) {Recomputed effect $\delta_i^R$};
+\end{tikzpicture}

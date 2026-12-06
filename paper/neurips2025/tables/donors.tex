@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\small
+\caption{Matched-length controls: actual-minus-donor absolute raw-effect error at 512 tokens. All intervals include zero. Each cell uses 240 questions; effects are unscaled.}
+\label{tab:donors}
+\begin{tabular}{llrr}
+\toprule
+Reader & Dataset & BM25 difference [95\% CI] & RECOMP difference [95\% CI] \\
+\midrule
+Qwen7 & MuSiQue & $0.0063$ $[-0.1300,0.1446]$ & $-0.0196$ $[-0.2274,0.1881]$ \\
+Qwen7 & 2Wiki & $-0.0093$ $[-0.1791,0.1642]$ & $0.1308$ $[-0.0070,0.2838]$ \\
+Mistral7 & MuSiQue & $0.0591$ $[-0.0619,0.2035]$ & $0.0125$ $[-0.0718,0.0989]$ \\
+Mistral7 & 2Wiki & $0.1259$ $[-0.0088,0.2753]$ & $0.0773$ $[-0.0513,0.2155]$ \\
+\bottomrule
+\end{tabular}
+\end{table}

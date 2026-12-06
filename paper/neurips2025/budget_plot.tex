@@ -1,0 +1,29 @@
+\begin{tikzpicture}
+\begin{axis}[name=mu,width=6.7cm,height=4.4cm,title={MuSiQue},
+xmode=log,log basis x=2,xmin=215,xmax=2450,ymin=-0.075,ymax=0.045,
+xtick={256,512,1024,2048},xticklabels={256,512,1024,2048},
+xlabel={Memory budget},ylabel={Frozen $-$ recomputed MAE},
+tick label style={font=\scriptsize},label style={font=\small},title style={font=\small},
+ymajorgrids=true,grid style={black!10},scaled y ticks=false,
+ytick={-0.05,0,0.04},yticklabel={\pgfmathprintnumber[fixed,precision=2]{\tick}},
+legend style={font=\scriptsize,at={(0.97,0.97)},anchor=north east}]
+\addplot+[color=bmblue,mark=*,mark options={fill=bmblue,draw=bmblue},error bars/.cd,y dir=both,y explicit] table[x=budget,y=mean,y error minus=errlo,y error plus=errhi] {data/budget_musique_bm25.dat};
+\addlegendentry{BM25}
+\addplot+[color=rcorange,mark=square*,mark options={fill=rcorange,draw=rcorange},error bars/.cd,y dir=both,y explicit] table[x=budget,y=mean,y error minus=errlo,y error plus=errhi] {data/budget_musique_recomp.dat};
+\addlegendentry{RECOMP}
+\draw[dashed,black!40] (axis cs:215,0)--(axis cs:2450,0);
+\end{axis}
+\begin{axis}[at={(mu.east)},anchor=west,xshift=0.6cm,width=6.7cm,height=4.4cm,title={2Wiki},
+xmode=log,log basis x=2,xmin=215,xmax=2450,ymin=-0.075,ymax=0.045,
+xtick={256,512,1024,2048},xticklabels={256,512,1024,2048},
+xlabel={Memory budget},tick label style={font=\scriptsize},label style={font=\small},title style={font=\small},
+ymajorgrids=true,grid style={black!10},scaled y ticks=false,
+ytick={-0.05,0,0.04},yticklabel={\phantom{0}},
+legend style={font=\scriptsize,at={(0.97,0.97)},anchor=north east}]
+\addplot+[color=bmblue,mark=*,mark options={fill=bmblue,draw=bmblue},error bars/.cd,y dir=both,y explicit] table[x=budget,y=mean,y error minus=errlo,y error plus=errhi] {data/budget_2wiki_bm25.dat};
+\addlegendentry{BM25}
+\addplot+[color=rcorange,mark=square*,mark options={fill=rcorange,draw=rcorange},error bars/.cd,y dir=both,y explicit] table[x=budget,y=mean,y error minus=errlo,y error plus=errhi] {data/budget_2wiki_recomp.dat};
+\addlegendentry{RECOMP}
+\draw[dashed,black!40] (axis cs:215,0)--(axis cs:2450,0);
+\end{axis}
+\end{tikzpicture}

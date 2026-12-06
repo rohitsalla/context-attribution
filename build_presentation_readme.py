@@ -279,7 +279,7 @@ The strongest residual evidence is 2Wiki at 512 tokens: rescaled MAE falls by 9.
 
 ## Materials
 
-[Academic report](FINAL_REPORT_DESIGN.md) · [Complete numerical tables and historical controls](research/PRESENTATION_TABLES.md) · [Final fresh-study JSON](research/v5/STABILITY_FINAL_RESULTS.json) · [Four-reader JSON](research/v4/GENERALIZATION_RESULTS.json) · [Frozen fresh-study protocol](research/v5/STABILITY_PROTOCOL.md) · [LaTeX figure sources](figures/report/latex/report_figures.tex)
+[Eight-page NeurIPS-format paper](paper/neurips2025/README.md) · [Academic report](FINAL_REPORT_DESIGN.md) · [Complete numerical tables and historical controls](research/PRESENTATION_TABLES.md) · [Final fresh-study JSON](research/v5/STABILITY_FINAL_RESULTS.json) · [Four-reader JSON](research/v4/GENERALIZATION_RESULTS.json) · [Frozen fresh-study protocol](research/v5/STABILITY_PROTOCOL.md) · [LaTeX figure sources](figures/report/latex/report_figures.tex)
 '''
     (ROOT/'PRESENTATION_README.md').write_text(short)
     # The root README is the project report summary, followed by reproducibility instructions.
@@ -447,7 +447,7 @@ The project is complete as an empirical evaluation with reproducible positive an
 '''+REPORT_REFERENCES+r'''
 ## Supplementary material
 
-[Complete numerical appendix](research/PRESENTATION_TABLES.md) · [Final aggregate JSON](research/v5/STABILITY_FINAL_RESULTS.json) · [Four-reader aggregate](research/v4/GENERALIZATION_RESULTS.json) · [Traceable examples](research/REPORT_EXAMPLES.json) · [Frozen protocol](research/v5/STABILITY_PROTOCOL.md) · [Editable LaTeX figures](figures/report/latex/report_figures.tex)
+[Eight-page NeurIPS-format paper](paper/neurips2025/README.md) · [Complete numerical appendix](research/PRESENTATION_TABLES.md) · [Final aggregate JSON](research/v5/STABILITY_FINAL_RESULTS.json) · [Four-reader aggregate](research/v4/GENERALIZATION_RESULTS.json) · [Traceable examples](research/REPORT_EXAMPLES.json) · [Frozen protocol](research/v5/STABILITY_PROTOCOL.md) · [Editable LaTeX figures](figures/report/latex/report_figures.tex)
 
 ## Complete Numerical Tables
 

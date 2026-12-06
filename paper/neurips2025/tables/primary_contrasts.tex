@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small
+\caption{Primary rescaled two-reader differences at 512 tokens. Every contrast is frozen minus the named comparator. Both all-settings acceptance criteria are unmet.}
+\label{tab:contrasts}
+\begin{tabular}{lllrr}
+\toprule
+Dataset & Selector & Comparator & MAE difference & 95\% CI \\
+\midrule
+MuSiQue & BM25 & Recomputed & $-0.00117$ & $[-0.00519, 0.00317]$ \\
+MuSiQue & BM25 & Zero & $-0.00132$ & $[-0.00543, 0.00310]$ \\
+MuSiQue & RECOMP & Recomputed & $-0.00444$ & $[-0.00659, -0.00236]$ \\
+MuSiQue & RECOMP & Zero & $-0.00483$ & $[-0.00707, -0.00260]$ \\
+2Wiki & BM25 & Recomputed & $-0.03963$ & $[-0.06523, -0.01332]$ \\
+2Wiki & BM25 & Zero & $-0.05216$ & $[-0.08958, -0.01403]$ \\
+2Wiki & RECOMP & Recomputed & $-0.04661$ & $[-0.06804, -0.02630]$ \\
+2Wiki & RECOMP & Zero & $-0.05356$ & $[-0.07770, -0.02970]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
