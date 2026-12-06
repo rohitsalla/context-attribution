@@ -58,6 +58,15 @@ for model,label in [('qwen7','Qwen7'),('mistral7','Mistral7')]:
    x=v[s]['actual_minus_donor_absolute_raw_effect_error'];vals.append(f"${x['mean']:.4f}$ $["+','.join(f'{z:.4f}' for z in x['stratified_question_bootstrap_95'])+']$')
   rows.append([label,dlabel,*vals])
 table('donors','Matched-length controls: actual-minus-donor absolute raw-effect error at 512 tokens. All intervals include zero. Each cell uses 240 questions; effects are unscaled.','donors','llrr','Reader & Dataset & BM25 difference [95\\% CI] & RECOMP difference [95\\% CI]',rows)
+rows=[]
+for model,label in [('qwen7','Qwen7'),('mistral7','Mistral7')]:
+ for ds,dlabel in [('musique','MuSiQue'),('2wiki','2Wiki')]:
+  cell=f['cells'][model+'/'+ds];b=cell['budgets']['512']
+  vals=[]
+  for _,left,right in pairs:
+   vals.append(f"{b[left]['dev_fitted_nonnegative_scale']:.5f} / {b[right]['dev_fitted_nonnegative_scale']:.5f}")
+  rows.append([label,dlabel,*vals,f"{cell['zero_question_mae']:.5f}"])
+table('scales','Development-fitted coefficients at 512 tokens, frozen / recomputed. Zero MAE is measured on test questions and does not depend on compression budget.','scales','llrrr','Reader & Dataset & BM25 coefficients & RECOMP coefficients & Zero MAE',rows)
 provenance={name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in inputs.items()}
 for ds in ('musique','2wiki'):
  for selector in ('bm25','recomp'):
@@ -67,4 +76,4 @@ for ds in ('musique','2wiki'):
    rows.append(f'{budget} {v:.17g} {v-lo:.17g} {hi-v:.17g}')
   (P/'data'/f'budget_{ds}_{selector}.dat').write_text('budget mean errlo errhi\n'+'\n'.join(rows)+'\n')
 (P/'aggregate_hashes.json').write_text(json.dumps(provenance,indent=2)+'\n')
-print('Generated five exact-data paper tables')
+print('Generated six exact-data paper tables')

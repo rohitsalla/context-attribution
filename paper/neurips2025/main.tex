@@ -14,31 +14,31 @@
 \makeatletter
 \renewcommand{\@noticestring}{Course project report. NeurIPS 2025 format; not a NeurIPS publication.}
 \makeatother
-\title{Frozen Deletion Under Context Compression:\\Replicated Gains and Limits After Effect Rescaling}
+\title{Source Deletion After Context Compression:\\Evidence Reselection and Effect Rescaling}
 \author{\PaperAuthors}
 \begin{document}
 \maketitle
 \begin{abstract}
-Context compression changes the evidence available both for answering and for auditing an answer. A source-removal audit can delete that source's selected chunks from the original memory or recompute selection from the surviving passages. We compare these interventions against a fixed-answer, full-context deletion reference. A four-reader study on HotpotQA, MuSiQue, and 2WikiMultihopQA finds lower unscaled attribution error under frozen deletion in all six primary dataset--selector averages: reductions of 20.8--26.8\% for BM25 and 10.6--13.3\% for extractive RECOMP. A prospective follow-up evaluates two readers, 644 fresh development/test questions, and four budgets, fitting each policy's nonnegative effect scale on development data only. At the primary 512-token budget, three of four rescaled comparisons favor frozen deletion against both recomputation and zero prediction; MuSiQue BM25 is inconclusive. Both prespecified all-settings criteria are therefore unmet. Larger budgets do not yield a monotonic protocol advantage, paired-effect training has no reliable special benefit, and matched-length controls do not isolate a mechanism. The project supports a conditional attribution-fidelity advantage and explicit reporting of intervention semantics, effect rescaling, and absolute baselines, rather than universal superiority or improved answer quality.
+Removing a source from selected sentences and rerunning sentence selection after source removal are different interventions. We compare their changes in fixed-answer log probability with deletion from the full source context. Across four language-model readers, three datasets, and two selectors at 512 tokens, frozen deletion reduces mean absolute source-effect error by 20.8--26.8\% for BM25 and 10.6--13.3\% for extractive RECOMP, averaging readers within question. A second study evaluates two readers on 644 new development/test questions at four budgets. Each policy receives a nonnegative effect scale fitted on development questions only. At 512 tokens, rescaled error reductions are 9.43\% and 10.94\% for BM25 and RECOMP on 2Wiki, and 1.98\% for RECOMP on MuSiQue; paired 95\% intervals favor frozen deletion in these three cells. MuSiQue BM25 has a 0.52\% reduction with an interval including zero. Both prespecified criteria requiring improvement in all four cells are unmet. Results at other budgets reverse or weaken some comparisons. All eight matched-length donor intervals include zero, and the paired-versus-unpaired error interval includes zero. These results support lower source-effect error in specific settings, not better answers or uniformly accurate attribution.
 \end{abstract}
 
 \section{Motivation and research questions}
-A retrieval-augmented reader may receive selected sentences rather than every source passage. Compression changes both the evidence used for answering and the information available for auditing. If factual memory contains sources A and B, deleting A leaves B; repeating selection can introduce C. The two likelihood changes concern different inputs, despite both being described as removing A.
+A retrieval-augmented language model may receive selected sentences rather than every source passage. We call these selected sentences its compressed memory. If the original memory contains sources A and B, deleting A leaves B; repeating selection after removing A can introduce C. The two deletion procedures therefore score different post-deletion inputs.
 
-We ask whether compact memory preserves a reader's response to source interventions. Answer correctness alone cannot establish this: identical answers may conceal different deletion responses, and a faithful effect estimate can concern an incorrect factual answer. We therefore distinguish answer quality from attribution fidelity.
+We measure whether source deletion changes a fixed answer's log probability by the same amount in compressed and full contexts. Identical generated answers do not imply identical deletion effects. Conversely, agreement with the full-context effect does not imply a correct answer. We report source-effect error separately from answer quality.
 
-The project first explored source-local compression and paired-effect learning, without establishing a pairing-specific advantage over matched unpaired supervision. We then examined a more controlled question: does deleting from fixed memory preserve full-context effects better than repeating selection? We compare frozen deletion, fixed-ranking repacking, and recomputed selection with common factual memory and answer targets.
+Initial source-local compression experiments did not establish that paired-effect training improved on matched unpaired supervision. We then compared frozen deletion, fixed-ranking repacking, and recomputed selection. Within each selector and question, these policies share the original compressed memory and the answer tokens being scored; only their post-deletion inputs differ.
 
-Three questions guide the evaluation: (i) does the unscaled advantage replicate across readers, datasets, and selectors; (ii) does it survive development-only magnitude adjustment and zero prediction; and (iii) do operational or matched-length controls identify a mechanism? The evidence supports the first within the tested matrix, narrows the second, and leaves the third unresolved.
+We test three questions: (i) which deletion policy has lower unscaled source-effect error across readers, datasets, and selectors; (ii) does that comparison hold after development-only effect rescaling and against predicting zero effects; and (iii) do fixed-ranking, budget, or matched-length controls distinguish refilling, reranking, content, and length effects? The first study favors frozen deletion in six reader-average comparisons. The second leaves three favorable primary cells and one inconclusive cell. The controls do not separate content from length.
 
-The contribution is a reproducible empirical audit, not uniquely correct causal credit, a new discovery of intervention dependence, or a general attribution guarantee. Frozen protocols, complete tables, and examples are public.\footnote{\url{https://github.com/rohitsalla/context-attribution}. Additional policy-level tables accompany the full report.}
+The contribution is this comparison and its recorded failure cases. Full-context deletion is the evaluation reference, not a unique allocation of causal responsibility. Protocols, checkpoint revisions, numerical tables, and examples are public.\footnote{\url{https://github.com/rohitsalla/context-attribution}. Additional policy-level tables accompany the full report.}
 
 \section{Related work}
 \paragraph{Context attribution.}
-ContextCite formulates attribution of generated responses to supplied context and develops a scalable estimator~\citep{contextcite}. AttriBoT approximates leave-one-out context influence using caching, hierarchical computation, and proxy models~\citep{attribot}. These works motivate the fixed-response likelihood target and establish relevant efficiency baselines. We instead compare two intervention locations inside a budgeted selection pipeline against explicitly measured raw deletion. We did not complete an optimized official ContextCite/AttriBoT efficiency comparison and make no speedup claim.
+ContextCite estimates which supplied context spans contribute to a generated response~\citep{contextcite}. AttriBoT approximates leave-one-out context effects using cached activations, hierarchical attribution, and proxy models~\citep{attribot}. Our evaluation uses a fixed-response likelihood target but compares deletion before and after a budgeted selector. It measures agreement with explicit full-context deletion rather than the runtime of these attribution implementations.
 
 \paragraph{Compression and intervention semantics.}
-RECOMP learns extractive and abstractive compression for retrieval-augmented language models~\citep{recomp}; we use its released extractive scorer with source-aware packing. Removal-based explanations depend on what is removed, how missing information is represented, and which behavior is summarized~\citep{covert}. ICE explicitly evaluates dependence on deletion and infill operators~\citep{ice}. Tool-space attribution also compares deleting recorded outputs with re-execution of a tool pipeline~\citep{lots}. Thus, local deletion versus pipeline recomputation has direct precedent. Our narrower setting concerns extraction budgets, common factual memories, fixed answer targets, and agreement with a specified full-context reference.
+RECOMP provides learned extractive and abstractive compressors~\citep{recomp}; we use its released extractive scorer and retain the source ID of each selected chunk. Removal-based explanations depend on the removal operation and target behavior~\citep{covert}. ICE compares deletion with infill operators~\citep{ice}, and tool-space attribution compares removing recorded outputs with rerunning a tool pipeline~\citep{lots}. Local deletion versus pipeline recomputation therefore has precedent. We test that distinction in sentence selection under a token cap, with identical factual memory and answer targets.
 
 \paragraph{Multi-hop benchmarks.}
 HotpotQA supplies multi-document questions and supporting facts~\citep{hotpot}. MuSiQue constructs connected multi-hop questions through question composition~\citep{musique}, while 2WikiMultihopQA provides reasoning paths using structured and unstructured information~\citep{twowiki}. We evaluate sampled cohorts rather than claim full-benchmark scores. Their support annotations describe evidence for dataset answers, which need not coincide with influence on a particular reader's generated answer.
@@ -49,7 +49,7 @@ Let $C$ be the source collection, $q$ the question, and $y=(y_1,\ldots,y_T)$ the
 \begin{equation}
 s_\theta(y;C,q)=\frac{1}{T}\sum_{t=1}^{T}\log p_\theta(y_t\mid C,q,y_{<t}).
 \end{equation}
-All effects on a question score this same answer-token sequence, including when it disagrees with the dataset answer. Let $D_iC$ remove source $i$. The declared reference is $\delta_i^{\rm raw}=s_\theta(y;C,q)-s_\theta(y;D_iC,q)$. It measures a reader- and target-specific likelihood change, not ground-truth reasoning or support.
+All effects on a question score this same answer-token sequence, including when it disagrees with the dataset answer. Let $D_iC$ remove source $i$. The reference is $\delta_i^{\rm raw}=s_\theta(y;C,q)-s_\theta(y;D_iC,q)$. It measures a reader- and target-specific likelihood change, not ground-truth reasoning or support.
 
 Let $S_b(C)$ denote factual compression under token allowance $b$, and $F_i$ remove only chunks owned by source $i$ from that factual memory. Suppressing $q$ for readability,
 \begin{align}
@@ -61,12 +61,12 @@ Both policies share their original compressed score. Their difference is determi
 \delta_i^R-\delta_i^F=s_\theta(y;F_i(S_b(C)))-s_\theta(y;S_b(D_iC)).
 \label{eq:identity}
 \end{equation}
-Equation~\ref{eq:identity} is an algebraic identity, not a novelty or superiority guarantee. Either branch can be closer to the raw effect on an individual question.
+Equation~\ref{eq:identity} follows by cancelling the shared factual score. It gives the difference between the two compressed effects but does not determine which is closer to the raw effect.
 
 \begin{figure}[t]
 \centering
 \input{method_flow}
-\caption{Source-removal contracts. Every branch scores the same raw factual answer. The compressed branches start from identical factual memory. Repacking can introduce evidence, displace surviving chunks, or change their positions; it is not solely a change in the deleted source.}
+\caption{Source deletion before or after selection. Every branch scores the same raw factual answer. Compressed branches start from identical memory. Repacking can add evidence, displace surviving chunks, and change their positions.}
 \label{fig:method}
 \end{figure}
 
@@ -78,11 +78,11 @@ For question $q$ with $n_q$ sources, the singleton error of policy $p$ is
 E_q^p(\alpha)=\frac{1}{n_q}\sum_{i=1}^{n_q}|\alpha\delta_{qi}^p-\delta_{qi}^{\rm raw}|,
 \qquad \operatorname{MAE}^p(\alpha)=\frac{1}{N}\sum_q E_q^p(\alpha).
 \end{equation}
-The primary estimator weights questions equally. Pooled normalized MAE instead pools source errors and divides by pooled absolute raw effects; zero prediction has normalized error one. These estimands can differ when source counts vary.
+The primary MAE weights questions equally. Pooled normalized MAE divides the sum of source errors by the sum of absolute raw effects; predicting zero for every source has normalized error one. Pooled and question-average errors use different weights when questions have different source counts.
 
-Frozen deletion gives exactly zero for sources with no selected tokens. For the omitted-source set $O_q$, this implies the elementary lower bound $E_q^F(\alpha)\geq n_q^{-1}\sum_{i\in O_q}|\delta_{qi}^{\rm raw}|$, for any scale. It exposes a coverage limitation: rescaling cannot recover an absent source's effect. Nonzero recomputation effects on such sources are not automatically spurious; they answer a different system-removal question.
+Frozen deletion gives zero for a source with no selected tokens. For omitted sources $O_q$, $E_q^F(\alpha)\geq n_q^{-1}\sum_{i\in O_q}|\delta_{qi}^{\rm raw}|$ at any scale, because the remaining absolute errors are nonnegative. Rescaling cannot remove this error. Recomputing selection can change the memory even when the deleted source had no selected tokens; the resulting effect measures a different input change.
 
-To separate magnitude mismatch from residual error, the follow-up fits one coefficient per reader, dataset, budget, and policy:
+To test whether the comparison persists after adjusting effect magnitude, the follow-up fits one coefficient per reader, dataset, budget, and policy:
 \begin{equation}
 \widehat\alpha_p=\arg\min_{\alpha\geq0}\frac{1}{|\mathcal D_{\rm dev}|}\sum_{q\in\mathcal D_{\rm dev}}E_q^p(\alpha).
 \end{equation}
@@ -93,36 +93,36 @@ The weighted-median solution permits zero, shrinkage, and upscaling; it is not r
 We evaluate Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct, Mistral-7B-Instruct-v0.3, and Qwen2.5-14B-Instruct. HotpotQA contributes 400 questions, MuSiQue 240, and 2Wiki 200: 840 question identities and 3,360 reader--question evaluations at 512 tokens. Hotpot is a reused replication cohort; it is not counted as fresh confirmation again in each follow-up. All main reader-average comparisons concern these fixed readers, rather than a sampled population of architectures.
 
 \paragraph{Prospective fresh-cohort study.}
-The follow-up contains 324 new MuSiQue questions (84 development, 240 test) and 320 new 2Wiki questions (80 development, 240 test). Normalized questions were excluded against existing project data before selection. MuSiQue splits are balanced across two-, three-, and four-hop strata; 2Wiki splits are balanced across its declared question types. Qwen7 and Mistral7 are scored at 256, 512, 1024, and 2048 tokens. The study contains 1,288 reader--question evaluations, including 960 held-out evaluations, and 5,152 repeated reader--question--budget configurations. Repeated readers and budgets do not create independent questions.
+The follow-up contains 324 new MuSiQue questions (84 development, 240 test) and 320 new 2Wiki questions (80 development, 240 test). Before cohort selection, we excluded normalized question strings matching any existing project question. MuSiQue has 28 development and 80 test questions at each hop count (two, three, and four). The four 2Wiki question types each have 20 development and 60 test questions. Qwen7 and Mistral7 are scored at 256, 512, 1024, and 2048 tokens. The study contains 1,288 reader--question evaluations, including 960 held-out evaluations, and 5,152 repeated reader--question--budget configurations. Repeated readers and budgets do not create independent questions.
 
 \paragraph{Primary rules and uncertainty.}
 Within each shared test question, paired error differences are averaged over the two readers before stratified question bootstrapping, using 5,000 draws and seed 20261124. Intervals condition on the fitted development coefficients and the fixed readers; they do not incorporate resampling of development fitting. At the primary 512-token budget, H1 requires all four dataset--selector frozen-minus-recomputed intervals to have upper bounds below zero. H2 separately requires this for frozen-minus-zero prediction. Other budgets and individual-reader summaries are secondary and unadjusted. Neither a favorable subset nor a new metric replaces these acceptance rules after seeing results.
 
 \paragraph{Execution safeguards.}
-Scientific runs use pinned checkpoints, FP32 weights, math attention, disabled TF32, and explicit causal masks. Source ownership is retained through extraction and packing. Repeated factual scores and sampled re-executed raw endpoints must satisfy a $10^{-7}$ discrepancy gate. Frozen source/data/runtime manifests and per-question atomic checkpoints prevent mixed resumes. Both model smokes, all 32 full follow-up shards, and the final review completed; planned prelimit restarts resumed saved questions without unresolved process failures. Earlier position diagnostics with failed numerical gates remain excluded from accepted mechanism claims.
+Scientific runs use pinned checkpoints, FP32 weights, math attention, disabled TF32, and explicit causal masks. Source ownership is retained through extraction and packing. Repeated factual scores and sampled re-executed raw endpoints must satisfy a $10^{-7}$ discrepancy gate. Frozen source/data/runtime manifests and per-question atomic checkpoints prevent mixed resumes. Both model smoke tests, all 32 follow-up shards, and the final analysis completed. Checkpoint restarts retained completed questions. Earlier position diagnostics failed numerical checks and are not used to explain the final results.
 
 \paragraph{Controls.}
 The shared 400-question Hotpot follow-up compares fixed-ranking refill with additional ranking refitting on two readers. At 512 tokens in the fresh study, one hash-selected eligible source per question and selector receives a matched-length donor control. Actual and donor branches retain the same surviving content and compact positions while replacing only newly admitted chunks with deterministic cross-question tokens. Donors share benchmark and split, but are not guaranteed irrelevant or neutral. All test questions remain included, even when no new tokens are admitted. This is a content perturbation under fixed branch length, not a pure length intervention.
 
 \section{Results}
-\subsection{Broad unscaled replication}
+\subsection{Unscaled source-effect error}
 \input{tables/generalization}
 All six primary four-reader-average intervals in Table~\ref{tab:generalization} favor frozen deletion. Unscaled relative reductions are 20.8--26.8\% for BM25 and 10.6--13.3\% for RECOMP. Percentages are ratios of averaged MAEs, not averages of per-reader percentages. BM25 favors frozen deletion in all 12 individual reader--dataset comparisons. Individual RECOMP intervals on 2Wiki include zero for Qwen7, Llama8, and Qwen14, despite the favorable reader-average result.
 
-This is a relative-fidelity result rather than universal absolute accuracy. Frozen pooled normalized error exceeds zero prediction in 6/12 BM25 cells and 4/12 RECOMP cells. Top-source recovery and deletion-answer agreement improve inconsistently. Factual compressed answers are identical between deletion policies because their original memory is identical, so they cannot demonstrate a newly discovered answer-quality benefit from the audit policy.
+Lower error than recomputation does not establish accurate effects. Frozen pooled normalized error exceeds one in 6/12 BM25 cells and 4/12 RECOMP cells, making it worse than zero prediction under that metric. Top-source recovery and deletion-answer agreement do not improve in every cell. The policies share factual compressed memory and therefore produce the same pre-deletion answer.
 
-\subsection{Rescaling narrows the claim}
+\subsection{Error after effect rescaling}
 \input{tables/fresh_primary}
-Table~\ref{tab:fresh} compares unscaled and rescaled errors on the \emph{same fresh test questions}, avoiding a cross-cohort explanation of the change. MuSiQue BM25's reduction falls from 26.94\% to 0.52\%, and RECOMP's falls from 19.32\% to 1.98\%. On 2Wiki, residual reductions are larger: 9.43\% for BM25 and 10.94\% for RECOMP. Rescaling helps the competing policies as well as frozen deletion, which makes this a stricter comparison than retaining only unscaled scores.
+Table~\ref{tab:fresh} compares unscaled and rescaled errors on the same test questions. MuSiQue BM25's reduction falls from 26.94\% to 0.52\%, and RECOMP's falls from 19.32\% to 1.98\%. On 2Wiki, reductions after rescaling are 9.43\% for BM25 and 10.94\% for RECOMP. Each competing policy receives its own fitted scale; the comparison does not leave recomputation unadjusted.
 
 \input{tables/primary_contrasts}
-Three rescaled cells favor frozen deletion against both comparators (Table~\ref{tab:contrasts}). MuSiQue BM25 crosses zero against recomputation and zero prediction. \textbf{Both H1 and H2 are unmet.} This does not prove that MuSiQue BM25 is equivalent, or that it can never help; it means the predefined universal claims are unsupported by this study. Conversely, the three favorable cells are conditional findings, not a replacement global success rule.
+In three cells, the paired 95\% intervals for rescaled frozen-minus-recomputed and frozen-minus-zero MAE are below zero (Table~\ref{tab:contrasts}). Both MuSiQue BM25 intervals include zero. \textbf{Both H1 and H2 are unmet.} The three favorable cells do not satisfy either rule, which required all four. An interval including zero also does not establish equivalence.
 
-The fixed-reader percentages are consistent with this qualified interpretation. On MuSiQue, Qwen's rescaled BM25 reduction is $-0.29\%$, versus $2.11\%$ for Mistral; RECOMP reductions are $2.02\%$ and $1.92\%$. On 2Wiki, BM25 reductions are $11.82\%$ and $6.52\%$, and RECOMP reductions are $9.36\%$ and $12.97\%$. These are descriptive reader-specific values: significance of a two-reader average does not establish significance for each reader separately.
+Reader-specific reductions differ. On MuSiQue, Qwen's rescaled BM25 reduction is $-0.29\%$, versus $2.11\%$ for Mistral; RECOMP reductions are $2.02\%$ and $1.92\%$. On 2Wiki, BM25 reductions are $11.82\%$ and $6.52\%$, and RECOMP reductions are $9.36\%$ and $12.97\%$. These percentages are descriptive; a favorable interval for the two-reader average does not establish one for each reader.
 
 \subsection{Budgets and the absolute baseline}
 \input{tables/budgets}
-At 256 tokens, MuSiQue RECOMP favors recomputation after rescaling, with a positive interval excluding zero. At 1024 tokens, MuSiQue BM25 favors frozen deletion, while RECOMP is inconclusive. At 2048 tokens, MuSiQue RECOMP favors frozen deletion over recomputation, but remains inconclusive against zero prediction. On 2Wiki, both selectors favor frozen deletion at 512 and 1024 tokens; both protocol-comparison intervals include zero at 2048. Nonetheless, the 2048-token frozen effects improve substantially over zero prediction in absolute error. Thus, a smaller relative protocol gap can coexist with better absolute fidelity.
+At 256 tokens, MuSiQue RECOMP favors recomputation after rescaling: the frozen-minus-recomputed interval is $[0.00083,0.02296]$. At 1024 tokens, MuSiQue BM25 favors frozen deletion while RECOMP is inconclusive. At 2048 tokens, MuSiQue RECOMP favors frozen deletion over recomputation but is inconclusive against zero prediction. On 2Wiki, both selectors favor frozen deletion at 512 and 1024 tokens, while both protocol intervals include zero at 2048. At 2048, frozen-minus-zero MAE is $-0.19776$ for BM25 and $-0.19444$ for RECOMP, with both intervals below zero. A smaller protocol gap can therefore coexist with lower absolute error.
 
 \begin{figure}[t]
 \centering
@@ -132,48 +132,50 @@ At 256 tokens, MuSiQue RECOMP favors recomputation after rescaling, with a posit
 \end{figure}
 
 \subsection{Refilling, reranking, and donor controls}
-On the shared Hotpot follow-up, fixed-ranking refill raises BM25 unscaled MAE by $0.1253$ for Qwen and $0.0429$ for Llama. Additional ranking refitting raises it by $0.0596$ and $0.0411$. Each increase has a paired interval excluding zero. However, the direct refill-minus-refit intervals include zero: $[-0.0096,0.1346]$ for Qwen and $[-0.0416,0.0397]$ for Llama. Both operations contribute in this setting, but their relative dominance is unresolved. Refilling can also displace surviving chunks and change attended length and positions, so these results do not isolate replacement content.
+On the shared Hotpot follow-up, fixed-ranking refill raises BM25 unscaled MAE by $0.1253$ for Qwen and $0.0429$ for Llama. Additional ranking refitting raises it by $0.0596$ and $0.0411$. Each increase has a paired interval excluding zero. However, the direct refill-minus-refit intervals include zero: $[-0.0096,0.1346]$ for Qwen and $[-0.0416,0.0397]$ for Llama. Each operation raises error, but the intervals do not establish which raises it more. Refilling can also displace surviving chunks and change attended length and positions, so these results do not isolate replacement content.
 
 \input{tables/donors}
-All eight final matched-length donor intervals include zero (Table~\ref{tab:donors}). The control does not establish whether actual replacement content is better or worse than the chosen donors. Because donors may themselves affect the answer and only one predetermined source intervention is used per question and selector, these broad intervals cannot support a claim that replacement evidence, pure context length, or position explains the fidelity gap. They are informative constraints on interpretation, not validation of the proposed mechanism.
+All eight matched-length donor intervals include zero (Table~\ref{tab:donors}). The data do not establish that the actual replacement content gives lower or higher error than these donors. Donors can affect answer scores, and the control uses only one predetermined deletion per question and selector. These comparisons do not establish whether content, length, or position explains the frozen-versus-recomputed difference.
 
 \subsection{Earlier training results and qualitative failures}
-Three exact-state anchored training seeds on 96 development questions produced a primary paired-effect MAE of $0.8281$, versus $0.8688$ for factual-only training. The paired difference was $-0.0407$ with interval $[-0.0750,-0.0079]$. Against matched-coefficient unpaired supervision, the difference was $-0.0486$ with interval $[-0.1384,0.0098]$. Pairing therefore lacked a reliable special advantage. The coefficient-one paired and unpaired errors were $0.8165$ and $0.8176$. These are adaptive development results, not independent confirmation; an earlier unmatched warm-up comparison was confounded and is not used to establish learning superiority.
+Three exact-state anchored training seeds on 96 development questions produced a primary paired-effect MAE of $0.8281$, versus $0.8688$ for factual-only training. The paired difference was $-0.0407$ with interval $[-0.0750,-0.0079]$. Against matched-coefficient unpaired supervision, the difference was $-0.0486$ with interval $[-0.1384,0.0098]$. The matched paired-versus-unpaired interval includes zero. The coefficient-one paired and unpaired errors were $0.8165$ and $0.8176$. These settings were chosen during development and are not independent confirmation; an earlier unmatched warm-up comparison was confounded and is not used to establish learning superiority.
 
-Individual examples further limit an average-gain narrative. For a Hotpot question about India's capital when the Taj Mahal was commissioned, the raw answer ``Agra'' matches the dataset and frozen error is $0.124$, versus $0.214$ under recomputation. For a bands comparison, the raw answer is UNKNOWN although the dataset answer is yes; frozen error is worse ($0.435$ versus $0.393$). A MuSiQue case yields a large reduction ($1.848$ to $0.342$) while zero prediction is still better ($0.227$), and the raw answer disagrees with the dataset. These median-rule-selected examples illustrate relative improvement, individual failure, and weak absolute fidelity; they do not estimate their prevalence.
+The published examples include gains and failures. For a Hotpot question about India's capital when the Taj Mahal was commissioned, the raw answer Agra matches the dataset; frozen MAE is $0.124$, versus $0.214$ under recomputation. In a bands comparison, the model answers UNKNOWN instead of yes, and frozen MAE is worse: $0.435$ versus $0.393$. A MuSiQue example reduces MAE from $1.848$ to $0.342$, but zero prediction is better at $0.227$ and the raw answer disagrees with the dataset. Cases were selected using median-contrast rules; their frequencies are not population estimates.
 
 \section{Discussion, limitations, and future work}
-\paragraph{What the project establishes.}
-A source-removal audit must specify whether it targets the existing factual memory or an end-to-end system that reselects evidence after removal. Both are legitimate questions, but they are not interchangeable. The replicated unscaled difference and the residual rescaled gains show that the choice can matter in practice. They do not establish that recomputation effects are inherently spurious or that frozen deletion is always the correct attribution contract. Equation~\ref{eq:identity} explains where the two compressed effects differ, not which one represents true responsibility.
+\paragraph{Which removal question is being measured?}
+Deleting chunks from the current memory and removing a source before rerunning selection answer different questions. If a deployed system reruns selection, its removal effect includes the resulting evidence changes. If an audit asks about the current memory, frozen deletion holds the other selected chunks fixed. Our reported MAE compares both procedures with raw-context deletion; it does not establish that either is the correct target for every application.
 
-\paragraph{Magnitude mismatch and omitted evidence.}
-Development-fitted recomputation scales near zero on primary-budget MuSiQue indicate that magnitude mismatch accounts for a substantial part of the unscaled comparison. This is a diagnostic observation rather than a causal explained fraction. Separate fitting can make both policies approach zero prediction, so error reduction must be assessed against that baseline. Moreover, omitted-source raw effects impose a lower bound on frozen error that scaling cannot remove. Improving coverage and reducing effect error are distinct from merely shrinking estimates.
+\paragraph{Fitted coefficients and omitted evidence.}
+\input{tables/scales}
+At 512 tokens on MuSiQue, the fitted recomputation coefficients are 0.00281 and 0.00840 for BM25, and 0.01204 and 0.00107 for RECOMP (Table~\ref{tab:scales}). For recomputed BM25, rescaled test MAE is 0.29611 for Qwen and 0.15197 for Mistral, compared with zero-prediction MAE of 0.29630 and 0.15207. The rescaled two-reader BM25 difference is $-0.00117$ with an interval including zero. The coefficient values and error changes show sensitivity to effect magnitude; they do not measure a causal fraction explained. Omitted-source effects remain an error floor regardless of scaling.
 
 \paragraph{Statistical and data limitations.}
 Readers are fixed, and intervals resample questions while conditioning on development coefficients. They do not estimate generalization across model populations or include development-fitting variability. Historical experiments used different targets, cohorts, and numerical settings and are not pooled as independent confirmations. Question-disjointness was checked for fresh selection, but source-document, pretraining, and complete selector-training overlap were not audited. The RECOMP checkpoint was trained on Natural Questions, whose sources may overlap evaluation material. Findings apply to sampled, mostly short-answer multi-hop contexts, not automatically to long-form generation.
 
 \paragraph{Numerical, causal, and practical scope.}
-Earlier positional controls failed their equivalence gate in 3 of 1,440 deletions and remain exploratory; exact repeat checks in the final ordinary-deletion study do not repair them retroactively. Matched-length donors are not neutral padding. Raw deletion is a chosen model-behavior reference and can be affected by redundant evidence, memorized knowledge, and incorrect answers. Fitting effects requires raw development interventions; no cost-free deployment benefit follows. We did not establish optimized baseline speedups, human-calibrated explanatory correctness, or an independent answer-quality gain. Fresh-study generated-answer F1 and joint-deletion error are not reported by its frozen aggregate and are not inferred from singleton likelihood errors.
+Earlier positional controls exceeded the numerical-equivalence tolerance in 3 of 1,440 deletions. They are excluded from mechanism conclusions, even though final ordinary-deletion checks passed. Matched-length donors are not neutral padding. Raw deletion is a chosen model-behavior reference and can be affected by redundant evidence, memorized knowledge, and incorrect answers. Fitting scales requires raw-context development interventions; their computation must be included in deployment cost. We did not compare latency with optimized official attribution implementations, validate source explanations with human judgments, or test whether using estimated effects improves answer F1. Fresh-study generated-answer F1 and joint-deletion error are not reported by its frozen aggregate and are not inferred from singleton likelihood errors.
 
 \paragraph{Future work.}
-Repeat development fitting across independent cohorts to quantify uncertainty from both fitting and testing. Preregister any narrower confirmation rule before observing new outcomes. Broaden compressors and answer types while validating token-to-source ownership. Mechanism tests should use multiple screened donors, same-query nonsupport evidence, and validated position-matched interventions. Benchmark official attribution implementations for latency, memory, and fidelity under matched contracts. Finally, test whether improved estimates change downstream decisions, such as harmful-evidence detection or consequential source-group recovery. These extensions are proposed, not completed evidence.
+Repeat coefficient fitting on independently sampled development sets and include both development and test resampling in the uncertainty estimate. Preregister any revised success rule before collecting confirmation scores. Test other compressors only after checking token-to-source ownership. To separate content from length, compare several screened donors and same-query nonsupport passages under numerically validated position controls. Measure latency, memory use, and error for official attribution implementations under the same deletion target. Finally, test whether lower effect error improves harmful-evidence detection or recovery of source groups. These experiments have not been run.
 
+\clearpage
 \section{Conclusion and group-member roles}
-Frozen deletion improves unscaled agreement with a full-context reference across the tested generalization matrix. Development-only rescaling leaves a conditional advantage: three of four primary two-reader comparisons favor frozen deletion, while MuSiQue BM25 is inconclusive and both all-settings criteria are unmet. Budget and donor results further restrict universal or mechanistic claims. The defensible outcome is a reproducible audit of intervention semantics and the limits of attribution fidelity, with positive, negative, and inconclusive findings preserved.
+At 512 tokens, all six primary unscaled four-reader comparisons favor frozen deletion. After development-only rescaling, 2Wiki BM25 and RECOMP retain 9.43\% and 10.94\% lower MAE, and MuSiQue RECOMP retains 1.98\%. MuSiQue BM25 is inconclusive, so both criteria requiring improvement in all four cells are unmet. Donor controls do not distinguish a content or length explanation, and the paired-versus-unpaired error interval includes zero. The results establish these measured differences and failures, not better answers or uniformly accurate attribution.
 
 \MemberContributionStatement
 \begin{table}[h]
 \centering\small
-\caption{Group-member roles. Equal overall contribution was declared by the group.}
+\caption{Group-member roles. All four authors contributed equally.}
 \label{tab:contributions}
 \begin{tabular}{lp{10cm}}
 \toprule
 Member & Shared role \\
 \midrule
-Rohit Salla & Equal contributor to all joint activities described above. \\
-Haissam Adam & Equal contributor to all joint activities described above. \\
-Vikram Muruganandam & Equal contributor to all joint activities described above. \\
-Manoj Saravanan & Equal contributor to all joint activities described above. \\
+Rohit Salla & Design, literature review, implementation, experiments, analysis, writing. \\
+Haissam Adam & Design, literature review, implementation, experiments, analysis, writing. \\
+Vikram Muruganandam & Design, literature review, implementation, experiments, analysis, writing. \\
+Manoj Saravanan & Design, literature review, implementation, experiments, analysis, writing. \\
 \bottomrule
 \end{tabular}
 \end{table}

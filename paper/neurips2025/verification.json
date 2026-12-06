@@ -3,24 +3,26 @@
   "includes_references_and_member_roles": true,
   "style_source": "https://media.neurips.cc/Conferences/NeurIPS2025/Styles.zip",
   "style_sha256": "67a960f35da6fecb5a0ce0202fa400459f4c8bb6c294f1a3fdd82fbbd39244c2",
-  "source_sha256": "8deceed85538bfb8fce3eca961248e69e3b59585c99cbccad6064581128bd1cd",
-  "members_sha256": "c26bdf23763edbeccb0443d4a9abb67007b8d16f1e2178b1ee22da2d3393ca2c",
+  "source_sha256": "dbd9cb5776d7a38658fcf7941a00a9059c49e19590ae2b306c16a42f21b4b720",
+  "members_sha256": "bacc62d1b31f75a3aa77c70c0dd4c312170efb47c60d87db7cccb0a66c9ca68c",
   "words_per_page": [
-    443,
-    486,
-    474,
-    530,
-    502,
-    456,
+    457,
     522,
-    427
+    479,
+    532,
+    502,
+    463,
+    482,
+    398
   ],
   "exported_formats": [
     "LaTeX",
     "BibTeX",
-    "PNG"
+    "PNG",
+    "PDF"
   ],
-  "pdf_delivered": false,
+  "pdf_delivered": true,
+  "pdf_sha256": "c14b58b46c9cb8b4074b64e2e572cafd6302763ba1543d0fd9171753ef83528a",
   "overfull_boxes": 0,
   "undefined_references": 0
 }

@@ -1,6 +1,6 @@
 # Eight-page NeurIPS-format project paper
 
-**Frozen Deletion Under Context Compression: Replicated Gains and Limits After Effect Rescaling**
+**Source Deletion After Context Compression: Evidence Reselection and Effect Rescaling**
 
 This is a course project report using the unchanged official NeurIPS 2025 style. It is not represented as a NeurIPS submission or publication. The compiled paper has **eight pages total, including references and the group-member contribution statement**.
 
@@ -15,8 +15,9 @@ All four members are credited with equal overall contribution. The paper states 
 
 ## Contents
 
-The paper includes motivation, related work, the proposed audit approach and equations, experimental design, final results, discussion, limitations, future work, and member roles. Six tables and two native LaTeX figures summarize the completed studies. Positive, negative, and inconclusive outcomes remain explicit: the broad unscaled results replicate, but both final rescaled all-settings criteria are unmet.
+The paper includes motivation, related work, the proposed audit approach and equations, experimental design, final results, discussion, limitations, future work, and member roles. Seven tables and two native LaTeX figures summarize the completed studies. The text gives the error reductions, fitted coefficients, confidence intervals, and failed criteria explicitly. Both final rescaled criteria requiring improvement in all four primary cells are unmet.
 
+- [Download the revised PDF](../../output/pdf/context_attribution_neurips2025.pdf)
 - [Main LaTeX source](main.tex)
 - [Author and contribution definitions](members.tex)
 - [Bibliography](references.bib)
@@ -33,15 +34,15 @@ The paper includes motivation, related work, the proposed audit approach and equ
 
 Upload the source ZIP as a new Overleaf project, set `main.tex` as the main document, and compile with XeLaTeX (the engine family used by Tectonic). The tables, data files, style, bibliography and figure sources are included. No repository checkout or GPU is required to compile the paper. Recheck the eight-page count after any edits or compiler changes.
 
-## Local verification without a PDF deliverable
+## Local PDF build and verification
 
 Install Tectonic and the Python package PyMuPDF, then run:
 
 ```sh
-python build.py
+python build.py --pdf-output context_attribution_neurips2025.pdf
 ```
 
-The builder regenerates five numerical tables and plot data from the bundled frozen aggregate JSON, verifies the official style hash, compiles in a temporary directory, requires exactly eight pages with resolved references and no overfull boxes, and exports eight PNG previews. It retains the resolved bibliography and verification receipt. Temporary PDFs are removed automatically; the source bundle contains no PDF.
+The builder regenerates six numerical tables and plot data from the bundled frozen aggregate JSON, verifies the official style hash, compiles in a temporary directory, requires exactly eight pages with resolved references and no overfull boxes, and exports eight PNG previews. It saves the PDF, resolved bibliography, verification receipt, and eight PNG previews. The source ZIP excludes the PDF; download the PDF separately using the link above.
 
 The style comes from the [official archive](https://media.neurips.cc/Conferences/NeurIPS2025/Styles.zip). Its fonts and text geometry are not reduced to reach the page limit. Underfull-box warnings from the template's flush-bottom float layout may occur; all eight rendered pages were visually reviewed.
 

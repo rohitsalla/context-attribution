@@ -259,7 +259,7 @@ The project is complete as an empirical evaluation with reproducible positive an
 
 ## Supplementary material
 
-[Eight-page NeurIPS-format paper](paper/neurips2025/README.md) · [Complete numerical appendix](research/PRESENTATION_TABLES.md) · [Final aggregate JSON](research/v5/STABILITY_FINAL_RESULTS.json) · [Four-reader aggregate](research/v4/GENERALIZATION_RESULTS.json) · [Traceable examples](research/REPORT_EXAMPLES.json) · [Frozen protocol](research/v5/STABILITY_PROTOCOL.md) · [Editable LaTeX figures](figures/report/latex/report_figures.tex)
+[Eight-page paper PDF](output/pdf/context_attribution_neurips2025.pdf) · [LaTeX source and previews](paper/neurips2025/README.md) · [Complete numerical appendix](research/PRESENTATION_TABLES.md) · [Final aggregate JSON](research/v5/STABILITY_FINAL_RESULTS.json) · [Four-reader aggregate](research/v4/GENERALIZATION_RESULTS.json) · [Traceable examples](research/REPORT_EXAMPLES.json) · [Frozen protocol](research/v5/STABILITY_PROTOCOL.md) · [Editable LaTeX figures](figures/report/latex/report_figures.tex)
 
 ## Complete Numerical Tables
 

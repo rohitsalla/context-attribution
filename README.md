@@ -83,7 +83,7 @@ The strongest residual evidence is 2Wiki at 512 tokens: rescaled MAE falls by 9.
 
 ## Materials
 
-[Eight-page NeurIPS-format paper](paper/neurips2025/README.md) · [Academic report](FINAL_REPORT_DESIGN.md) · [Complete numerical tables and historical controls](research/PRESENTATION_TABLES.md) · [Final fresh-study JSON](research/v5/STABILITY_FINAL_RESULTS.json) · [Four-reader JSON](research/v4/GENERALIZATION_RESULTS.json) · [Frozen fresh-study protocol](research/v5/STABILITY_PROTOCOL.md) · [LaTeX figure sources](figures/report/latex/report_figures.tex)
+[Eight-page paper PDF](output/pdf/context_attribution_neurips2025.pdf) · [LaTeX source and previews](paper/neurips2025/README.md) · [Academic report](FINAL_REPORT_DESIGN.md) · [Complete numerical tables and historical controls](research/PRESENTATION_TABLES.md) · [Final fresh-study JSON](research/v5/STABILITY_FINAL_RESULTS.json) · [Four-reader JSON](research/v4/GENERALIZATION_RESULTS.json) · [Frozen fresh-study protocol](research/v5/STABILITY_PROTOCOL.md) · [LaTeX figure sources](figures/report/latex/report_figures.tex)
 
 ## Reproducibility
 
@@ -100,6 +100,6 @@ python build_presentation_readme.py
 python make_report_figures.py
 ```
 
-The document builder reads the published aggregate JSON files; it does not rerun models or alter frozen analyses. The figure builder compiles TikZ/PGFPlots and exports PNG/SVG only. It requires Tectonic and PyMuPDF; any compilation intermediate is temporary. No PDF report is generated. Model inference additionally requires the model dependencies, cached pinned weights and the runtime specified in [STABILITY_RUNTIME.json](research/v5/STABILITY_RUNTIME.json). Model weights are not redistributed.
+The document builder reads the published aggregate JSON files; it does not rerun models or alter frozen analyses. The figure builder compiles TikZ/PGFPlots and exports PNG/SVG only. It requires Tectonic and PyMuPDF; any compilation intermediate is temporary. The separate paper builder generates the eight-page PDF. Model inference additionally requires the model dependencies, cached pinned weights and the runtime specified in [STABILITY_RUNTIME.json](research/v5/STABILITY_RUNTIME.json). Model weights are not redistributed.
 
 The original replay and training experiments remain archived with their original scopes: [prototype](RESULTS.md), [anchored results](research/v4/ANCHORED_RESULTS.md), [FP32 controls](research/v4/FP32_COMPLETE_RESULTS.md), [selection follow-up](research/v4/HELDOUT_FOLLOWUP_RESULTS.md). The fixture backend tests infrastructure and is not research evidence. Official optimized ContextCite and AttriBoT comparisons, independent human audit, and deployment-cost validation were not completed; no efficiency or uniquely correct attribution claim is made.

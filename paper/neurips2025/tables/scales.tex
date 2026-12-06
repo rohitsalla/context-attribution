@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\small
+\caption{Development-fitted coefficients at 512 tokens, frozen / recomputed. Zero MAE is measured on test questions and does not depend on compression budget.}
+\label{tab:scales}
+\begin{tabular}{llrrr}
+\toprule
+Reader & Dataset & BM25 coefficients & RECOMP coefficients & Zero MAE \\
+\midrule
+Qwen7 & MuSiQue & 0.15394 / 0.00281 & 0.11325 / 0.01204 & 0.29630 \\
+Qwen7 & 2Wiki & 0.77664 / 0.35873 & 0.39516 / 0.10050 & 0.49116 \\
+Mistral7 & MuSiQue & 0.18415 / 0.00840 & 0.07049 / 0.00107 & 0.15207 \\
+Mistral7 & 2Wiki & 0.58364 / 0.20748 & 0.71316 / 0.67560 & 0.37481 \\
+\bottomrule
+\end{tabular}
+\end{table}
